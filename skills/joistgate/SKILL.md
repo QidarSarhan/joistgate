@@ -1,0 +1,62 @@
+---
+name: joistgate
+description: Turn a product brief into a reviewed architecture spec (requirements, DDD context map, ADRs with C4 diagrams, SQL schema with tenant isolation and ledger rules, ordered backlog) and check every stage with deterministic gate scripts. Use when designing or reviewing a system architecture, or before generating migrations or application code. ساعدني أحول فكرة المنتج إلى مواصفات معمارية قبل كتابة الكود، وأحدد المتطلبات وحدود DDD وأراجع قرارات ADR ورسومات C4 وتصميم قاعدة البيانات. Not for migration lock reviews, local secret masking, MENA gateway flows, schema equivalence proofs or spreadsheet conversion.
+license: Apache-2.0
+compatibility: Standard-library Python only; Python 3.8 compatibility and Windows execution are unverified. No network access. Agent integration requires installation and script execution support.
+metadata:
+  version: "0.1.0"
+  author: Qidar Sarhan
+---
+
+# JoistGate
+
+A four-stage architecture pipeline. Each stage produces one artifact in a fixed, machine-checkable format, and a gate script checks it before the next stage starts. The gates are scripts, not opinions: a gate passes only when `scripts/joistgate.py` says `PASSED`.
+
+## Pipeline
+
+| Stage | Artifact | Gate arguments (run as `python3 -I scripts/joistgate.py <gate> ...`) |
+|---|---|---|
+| 1. Requirements | `brd.md` | `gate1 --brd brd.md` |
+| 2. Domain model | `contexts.json` | `gate2 --contexts contexts.json` |
+| 3. Decisions and diagrams | `adr/*.md`, `c4.md` | `gate3 --adr adr --c4 c4.md` |
+| 4. Data and plan | `schema.sql`, `erd.md`, `backlog.json` | `gate4 --sql schema.sql --erd erd.md --backlog backlog.json` |
+
+Run all four from one config file: `python3 -I scripts/joistgate.py run --config joistgate.json`. Windows execution is unverified; a suggested invocation is `py -3 -I` (or `python -I`) in place of `python3 -I`. See `references/limits.md`; Python 3.8 compatibility is also unverified.
+
+## How to work
+
+1. Read `examples/booknook/`. It is a complete fictional project that passes every gate, so copy its structure for the real project.
+2. For the current stage, write the artifact. Formats are in `references/formats.md`.
+3. Run the gate. Fix every `ERROR`; read each `WARN` and decide. Repeat until the gate prints `PASSED`.
+4. Move to the next stage. Later stages must stay consistent with earlier ones (the aggregate roots in `contexts.json` own the tables in `schema.sql`; the containers in `c4.md` match the contexts).
+5. When the user needs a run record, run with `--stamp FILE`. A stamp is written only for a passed gate and records check IDs and input SHA-256 hashes. It is unsigned, records effective Gate 4 options, and can list substantively skipped checks. It does not record the full command-line invocation; retain that alongside the stamp (see `references/limits.md`).
+
+## When a gate rejects
+
+Read the findings, fix the artifact, and rerun. To hand a rejection to another agent or person, run with `--rollback FILE`: it writes an envelope listing each failed check and the fix needed. Do not edit a stamp or write one by hand.
+
+## What the gates do and do not prove
+
+A pass means no blocking errors were reported by implemented checks. Five of 49 checks are warning-only. Numeric patterns and money-column names are heuristics. SQL declarations require runtime review for effective RLS and ledger safeguards. C4 checks are structural. Read `references/limits.md` when reporting results. The full check list is in `references/gates.md`.
+
+## Rules
+
+- Never state that a gate passed unless the script printed `PASSED` for the files as they are now.
+- Never copy a stamp between projects, and never pre-fill one in a template.
+- Replace vague words (fast, scalable, secure, user-friendly) with numbers. If a line must keep one, mark it `<!-- vague-ok -->` and justify it in review.
+- A single-point-of-failure waiver (`%% spof-accepted: id - reason`) needs a reason and a reviewer.
+- Do not use real client or product names in examples.
+
+## Stage hints
+
+- Stage 1: ask for actors, quantified SLAs (p95/p99, RPS, availability, RPO/RTO), tenancy model, failure behavior and regulations before writing stories.
+- Stage 2: keep the ledger separate; payments reach it only as signed events published through an outbox.
+- Stage 3: every ADR needs a real alternative and a stated downside. Describe replication or failover in the C4 text of each datastore and broker, and mention the dead-letter queue.
+- Stage 4: model money as `NUMERIC(18,4)` or integer minor units, constrain every status column, put `tenant_id` first in indexes, and order backlog items so nothing depends on a later layer.
+
+## References
+
+- `references/formats.md`: exact file formats and conventions.
+- `references/gates.md`: every check ID, severity and fix.
+- `assets/adr-template.md`: blank template for the JoistGate MADR-based profile.
+- `examples/booknook/`: a complete passing example.

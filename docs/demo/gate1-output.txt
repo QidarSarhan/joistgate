@@ -1,0 +1,16 @@
+GATE_1_BRD: REJECTED (15 error(s), 0 warning(s))
+  ERROR G1-01 [docs/demo/brd-vague.md] Add an 'Actors' section listing at least two actors (bullets or table rows).
+  ERROR G1-02 [docs/demo/brd-vague.md] Add a permissions table: one column for the role plus 2+ permission columns, 2+ role rows.
+  ERROR G1-03 [docs/demo/brd-vague.md] State a p95 latency target with a number and unit, e.g. 'p95 < 200 ms'.
+  ERROR G1-03 [docs/demo/brd-vague.md] State a p99 latency target with a number and unit, e.g. 'p99 < 500 ms'.
+  ERROR G1-04 [docs/demo/brd-vague.md] State peak throughput as a number, e.g. '500 RPS peak'.
+  ERROR G1-05 [docs/demo/brd-vague.md] State an availability target as a percentage, e.g. 'availability 99.9%'.
+  ERROR G1-06 [docs/demo/brd-vague.md] State RPO with a number and unit, e.g. 'RPO < 15 min'.
+  ERROR G1-06 [docs/demo/brd-vague.md] State RTO with a number and unit, e.g. 'RTO < 15 min'.
+  ERROR G1-07 [docs/demo/brd-vague.md] Add a 'Failure modes' section.
+  ERROR G1-08 [docs/demo/brd-vague.md] No user stories found. Write them as 'As a ..., I want ..., so that ...'.
+  ERROR G1-09 [line 4] Vague word 'fast' without a measurable target. Replace it with a number, or mark the line <!-- vague-ok -->.
+  ERROR G1-09 [line 6] Vague word 'سريع' without a measurable target. Replace it with a number, or mark the line <!-- vague-ok -->.
+  ERROR G1-09 [line 8] Vague word 'secure' without a measurable target. Replace it with a number, or mark the line <!-- vague-ok -->.
+  ERROR G1-10 [docs/demo/brd-vague.md] State the tenancy model (row-level security, schema per tenant, database per tenant, or single-tenant).
+  ERROR G1-11 [docs/demo/brd-vague.md] State where data is hosted and which regulations apply (or that none do).

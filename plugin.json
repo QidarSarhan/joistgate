@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "joistgate",
+  "version": "0.1.0",
+  "description": "Architecture specs checked by 49 deterministic checks",
+  "license": "Apache-2.0",
+  "keywords": [
+    "architecture",
+    "ddd",
+    "adr",
+    "c4",
+    "postgresql",
+    "multi-tenant",
+    "quality-gates"
+  ],
+  "repository": "https://github.com/QidarSarhan/joistgate"
+}

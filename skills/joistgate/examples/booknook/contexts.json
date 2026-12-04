@@ -1,0 +1,29 @@
+{
+  "glossary": {
+    "Listing": {"Catalog": "A used book offered for sale by one seller at a fixed price."},
+    "Order": {"Orders": "A buyer's request to purchase one or more listings from a shop."},
+    "PaymentIntent": {"Payments": "A pending attempt to collect money for one order through a gateway."},
+    "JournalEntry": {"Ledger": "A balanced set of debit and credit lines that is never edited after posting."},
+    "Account": {"Identity": "A person who can sign in and belongs to exactly one shop."},
+    "Message": {"Notifications": "One email or SMS to be delivered to a person."}
+  },
+  "contexts": [
+    {"name": "Catalog", "classification": "core", "aggregate_roots": ["Listing"], "tables": ["listings"]},
+    {"name": "Orders", "classification": "core", "aggregate_roots": ["Order"], "tables": ["orders", "order_lines"]},
+    {"name": "Payments", "classification": "supporting", "aggregate_roots": ["PaymentIntent"], "tables": ["payments"]},
+    {"name": "Ledger", "classification": "supporting", "aggregate_roots": ["JournalEntry"], "tables": ["journal_entries", "journal_entry_lines"]},
+    {"name": "Identity", "classification": "generic", "aggregate_roots": ["Account"], "tables": ["accounts"]},
+    {"name": "Notifications", "classification": "generic", "aggregate_roots": ["Message"], "tables": ["outbox_events"]}
+  ],
+  "external_systems": [
+    {"name": "Paymob", "integrated_by": "Payments", "acl": true}
+  ],
+  "relationships": [
+    {"upstream": "Paymob", "downstream": "Payments", "pattern": "acl", "mechanism": "rest"},
+    {"upstream": "Catalog", "downstream": "Orders", "pattern": "customer-supplier", "mechanism": "rest"},
+    {"upstream": "Orders", "downstream": "Payments", "pattern": "customer-supplier", "mechanism": "event", "outbox": true},
+    {"upstream": "Payments", "downstream": "Ledger", "pattern": "published-language", "mechanism": "event", "outbox": true, "signed": true},
+    {"upstream": "Orders", "downstream": "Notifications", "pattern": "published-language", "mechanism": "event", "outbox": true},
+    {"upstream": "Identity", "downstream": "Orders", "pattern": "ohs", "mechanism": "rest"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "joistgate",
+  "description": "JoistGate: Architecture specs checked by 49 deterministic checks",
+  "owner": {
+    "name": "Qidar Sarhan"
+  },
+  "plugins": [
+    {
+      "name": "joistgate",
+      "source": "./",
+      "description": "Architecture specs checked by 49 deterministic checks"
+    }
+  ]
+}

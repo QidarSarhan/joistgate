@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">JoistGate: من المشكلة إلى القيمة</title>
+<desc id="d">قد تتضمن وثائق المعمارية أخطاء بنيوية، مثل متطلبات غامضة أو كيان له مالكان أو مبالغ مالية تُخزَّن بالنوع float (أعداد بفاصلة عائمة). تغطي مدققات ADR وأدوات فحص ترحيلات SQL جوانب من مراجعة التصميم. ويجمع JoistGate فحوص المتطلبات والمجال وADR/C4 والبيانات وخطة العمل في مسار واحد. يجري JoistGate عبر أربع بوابات 49 فحصًا حتميًا، يقتصر خمسة منها على إصدار التحذيرات. ويعني الاجتياز أن الفحوص لم تبلغ عن أخطاء تمنعه.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="670" fill="#ffffff"/>
+<text x="1220" y="84" font-size="48" font-weight="800" fill="#0f172a" text-anchor="start" direction="rtl">JoistGate</text>
+<text x="1220" y="124" font-size="22" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">Architecture specs checked by 49 deterministic checks</text>
+<rect x="60" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60" y="160" width="275" height="8" rx="4" fill="#0b6e4f"/>
+<text x="313" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start" direction="rtl">القيمة .4</text>
+<text x="313" y="244" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">أخطاء تُلتقط مبكرًا</text>
+<text x="313" y="269" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">إذا أبلغت الفحوص عن أخطاء</text>
+<text x="313" y="289" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">بنيوية، فلن تجتاز الوثائق</text>
+<text x="313" y="310" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">البوابة قبل توليد الكود.</text>
+<text x="313" y="344" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">سجل للمراجعة</text>
+<text x="313" y="369" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">يوثّق ختم غير موقّع بصمات</text>
+<text x="313" y="389" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">SHA-256 للمدخلات ومعرّفات</text>
+<text x="313" y="409" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">الفحوص وحالات التخطي المحددة</text>
+<text x="313" y="430" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">والخيارات المستخدمة فعليًا في</text>
+<text x="313" y="450" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">البوابة الرابعة. ويُستخدم</text>
+<text x="313" y="470" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">الختم للمراجعة، ولا يثبت العزل</text>
+<text x="313" y="491" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">الفعلي أو سلامة دفتر الحسابات.</text>
+<text x="313" y="525" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">لا شيء لتثبيته</text>
+<text x="313" y="550" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">يعتمد على مكتبة Python</text>
+<text x="313" y="570" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">القياسية فقط، ويعمل دون اتصال</text>
+<text x="313" y="590" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">بالشبكة أو تبعيات تشغيل.</text>
+<rect x="355" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="355" y="160" width="275" height="8" rx="4" fill="#1d4ed8"/>
+<text x="608" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start" direction="rtl">الحل .3</text>
+<text x="608" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">يجري JoistGate عبر أربع</text>
+<text x="608" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">بوابات 49 فحصًا حتميًا،</text>
+<text x="608" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">يقتصر خمسة منها على إصدار</text>
+<text x="608" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">التحذيرات. ويعني الاجتياز</text>
+<text x="608" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">أن الفحوص لم تبلغ عن أخطاء</text>
+<text x="608" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">تمنعه.</text>
+<rect x="650" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="650" y="160" width="275" height="8" rx="4" fill="#b45309"/>
+<text x="903" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start" direction="rtl">الفجوة .2</text>
+<text x="903" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">تغطي مدققات ADR وأدوات فحص</text>
+<text x="903" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">ترحيلات SQL جوانب من</text>
+<text x="903" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">مراجعة التصميم. ويجمع</text>
+<text x="903" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">JoistGate فحوص المتطلبات</text>
+<text x="903" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">والمجال وADR/C4 والبيانات</text>
+<text x="903" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">وخطة العمل في مسار واحد.</text>
+<rect x="945" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="945" y="160" width="275" height="8" rx="4" fill="#b91c1c"/>
+<text x="1198" y="206" font-size="24" font-weight="800" fill="#b91c1c" text-anchor="start" direction="rtl">المشكلة .1</text>
+<text x="1198" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">قد تتضمن وثائق المعمارية</text>
+<text x="1198" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">أخطاء بنيوية، مثل متطلبات</text>
+<text x="1198" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">غامضة أو كيان له مالكان أو</text>
+<text x="1198" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">مبالغ مالية تُخزَّن بالنوع</text>
+<text x="1198" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">float (أعداد بفاصلة</text>
+<text x="1198" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">عائمة).</text>
+<rect x="60" y="566" width="1160" height="72" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
+<text x="1190" y="610" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start" direction="rtl">راجع المعمارية على الورق، وعبّر عن المتطلبات بالأرقام، وراجع نتائج البوابات قبل التنفيذ.</text>
+</svg>

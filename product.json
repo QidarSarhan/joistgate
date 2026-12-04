@@ -1,0 +1,110 @@
+{
+    "name":  "joistgate",
+    "display_name":  "JoistGate",
+    "short_description":  "Architecture specs checked by 49 deterministic checks",
+    "default_prompt":  "Use $joistgate to turn this brief into a gated architecture spec.",
+    "allow_implicit_invocation":  true,
+    "keywords":  [
+                     "architecture",
+                     "ddd",
+                     "adr",
+                     "c4",
+                     "postgresql",
+                     "multi-tenant",
+                     "quality-gates"
+                 ],
+    "repo":  "QidarSarhan/joistgate",
+    "facts":  {
+                  "checks":  {
+                                 "value":  49,
+                                 "label":  "deterministic checks"
+                             },
+                  "gates":  {
+                                "value":  4,
+                                "label":  "stage gates"
+                            },
+                  "dependencies":  {
+                                       "value":  0,
+                                       "label":  "runtime dependencies"
+                                   }
+              },
+    "pipeline":  [
+                     {
+                         "title":  "Requirements",
+                         "detail":  "brd.md with required sections and numeric patterns. Gate 1 has 12 checks."
+                     },
+                     {
+                         "title":  "Domain model",
+                         "detail":  "contexts.json: one owner per aggregate. Gate 2: 10 checks."
+                     },
+                     {
+                         "title":  "Decisions",
+                         "detail":  "ADRs and C4 diagrams. Gate 3: 12 checks."
+                     },
+                     {
+                         "title":  "Data and plan",
+                         "detail":  "schema.sql, erd.md, backlog.json. Gate 4: 15 checks."
+                     }
+                 ],
+    "limits":  [
+                   "Passing means no blocking errors were reported. Numeric and money-name heuristics can miss defects.",
+                   "C4 checks are structural. PostgreSQL-style DDL is read without execution or validation of effective RLS roles.",
+                   "Unsigned stamps record effective Gate 4 options and identified skips; they do not prove effective isolation or ledger integrity.",
+                   "Python 3.8 compatibility and Windows execution are unverified. Malformed JSON syntax and many wrong shapes exit with a usage error; others appear as gate findings."
+               ],
+    "story":  {
+                  "problem":  "Architecture documents can contain structural mistakes. Illustrative examples include vague requirements, two owners for one aggregate and money stored as floats.",
+                  "gap":  "ADR validators and SQL migration linters cover parts of design review. JoistGate combines requirements, domain, ADR/C4, data and backlog checks in one pipeline.",
+                  "solution":  "JoistGate runs four stage gates with 49 deterministic checks, including five warning-only checks. Passing means no blocking errors were reported.",
+                  "value":  [
+                                {
+                                    "title":  "Mistakes caught early",
+                                    "detail":  "Reported structural errors block the gate before code generation."
+                                },
+                                {
+                                    "title":  "A record for review",
+                                    "detail":  "An unsigned stamp records input SHA-256 hashes, check IDs, identified skips and effective Gate 4 options. It is a review record, not proof of effective isolation or ledger integrity."
+                                },
+                                {
+                                    "title":  "Nothing to install",
+                                    "detail":  "Standard-library Python, no network, 0 runtime dependencies."
+                                }
+                            ],
+                  "motivation":  "Review architecture on paper, quantify requirements, and inspect gate findings before implementation."
+              },
+    "story_ar":  {
+                     "problem":  "قد تتضمن وثائق المعمارية أخطاء بنيوية، مثل متطلبات غامضة أو كيان له مالكان أو مبالغ مالية تُخزَّن بالنوع float (أعداد بفاصلة عائمة).",
+                     "gap":  "تغطي مدققات ADR وأدوات فحص ترحيلات SQL جوانب من مراجعة التصميم. ويجمع JoistGate فحوص المتطلبات والمجال وADR/C4 والبيانات وخطة العمل في مسار واحد.",
+                     "solution":  "يجري JoistGate عبر أربع بوابات 49 فحصًا حتميًا، يقتصر خمسة منها على إصدار التحذيرات. ويعني الاجتياز أن الفحوص لم تبلغ عن أخطاء تمنعه.",
+                     "value":  [
+                                   {
+                                       "title":  "أخطاء تُلتقط مبكرًا",
+                                       "detail":  "إذا أبلغت الفحوص عن أخطاء بنيوية، فلن تجتاز الوثائق البوابة قبل توليد الكود."
+                                   },
+                                   {
+                                       "title":  "سجل للمراجعة",
+                                       "detail":  "يوثّق ختم غير موقّع بصمات SHA-256 للمدخلات ومعرّفات الفحوص وحالات التخطي المحددة والخيارات المستخدمة فعليًا في البوابة الرابعة. ويُستخدم الختم للمراجعة، ولا يثبت العزل الفعلي أو سلامة دفتر الحسابات."
+                                   },
+                                   {
+                                       "title":  "لا شيء لتثبيته",
+                                       "detail":  "يعتمد على مكتبة Python القياسية فقط، ويعمل دون اتصال بالشبكة أو تبعيات تشغيل."
+                                   }
+                               ],
+                     "motivation":  "راجع المعمارية على الورق، وعبّر عن المتطلبات بالأرقام، وراجع نتائج البوابات قبل التنفيذ."
+                 },
+    "evidence": {
+        "stamp_options": {
+            "claim": "Unsigned stamps record effective Gate 4 options, not the full command-line invocation.",
+            "files": [
+                "skills/joistgate/scripts/common.py",
+                "skills/joistgate/references/limits.md",
+                "tests/test_review_fixes.py"
+            ],
+            "test": "SkippedChecksAreNotClaimed.test_stamp_records_normalized_effective_gate4_options"
+        }
+    },
+    "brand":  {
+                  "accent":  "#a78bfa",
+                  "family_line":  false
+              }
+}

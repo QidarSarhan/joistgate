@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">JoistGate: from problem to value</title>
+<desc id="d">Architecture documents can contain structural mistakes. Illustrative examples include vague requirements, two owners for one aggregate and money stored as floats. ADR validators and SQL migration linters cover parts of design review. JoistGate combines requirements, domain, ADR/C4, data and backlog checks in one pipeline. JoistGate runs four stage gates with 49 deterministic checks, including five warning-only checks. Passing means no blocking errors were reported.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="670" fill="#ffffff"/>
+<text x="60" y="84" font-size="48" font-weight="800" fill="#0f172a" text-anchor="start">JoistGate</text>
+<text x="60" y="124" font-size="22" font-weight="400" fill="#475569" text-anchor="start">Architecture specs checked by 49 deterministic checks</text>
+<rect x="60" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60" y="160" width="275" height="8" rx="4" fill="#b91c1c"/>
+<text x="82" y="206" font-size="24" font-weight="800" fill="#b91c1c" text-anchor="start">1. The problem</text>
+<text x="82" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">Architecture documents</text>
+<text x="82" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">can contain structural</text>
+<text x="82" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">mistakes. Illustrative</text>
+<text x="82" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">examples include vague</text>
+<text x="82" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">requirements, two owners</text>
+<text x="82" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">for one aggregate and</text>
+<text x="82" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">money stored as floats.</text>
+<rect x="355" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="355" y="160" width="275" height="8" rx="4" fill="#b45309"/>
+<text x="377" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start">2. The gap</text>
+<text x="377" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">ADR validators and SQL</text>
+<text x="377" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">migration linters cover</text>
+<text x="377" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">parts of design review.</text>
+<text x="377" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">JoistGate combines</text>
+<text x="377" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">requirements, domain,</text>
+<text x="377" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">ADR/C4, data and backlog</text>
+<text x="377" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">checks in one pipeline.</text>
+<rect x="650" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="650" y="160" width="275" height="8" rx="4" fill="#1d4ed8"/>
+<text x="672" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start">3. The solution</text>
+<text x="672" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">JoistGate runs four</text>
+<text x="672" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">stage gates with 49</text>
+<text x="672" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">deterministic checks,</text>
+<text x="672" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">including five warning-</text>
+<text x="672" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">only checks. Passing</text>
+<text x="672" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">means no blocking errors</text>
+<text x="672" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">were reported.</text>
+<rect x="945" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="945" y="160" width="275" height="8" rx="4" fill="#0b6e4f"/>
+<text x="967" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start">4. The value</text>
+<text x="967" y="244" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Mistakes caught early</text>
+<text x="967" y="269" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Reported structural errors</text>
+<text x="967" y="289" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">block the gate before code</text>
+<text x="967" y="310" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">generation.</text>
+<text x="967" y="344" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">A record for review</text>
+<text x="967" y="369" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">An unsigned stamp records</text>
+<text x="967" y="389" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">input SHA-256 hashes, check</text>
+<text x="967" y="409" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">IDs, identified skips and</text>
+<text x="967" y="430" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">effective Gate 4 options. It</text>
+<text x="967" y="450" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">is a review record, not</text>
+<text x="967" y="470" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">proof of effective isolation</text>
+<text x="967" y="491" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">or ledger integrity.</text>
+<text x="967" y="525" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Nothing to install</text>
+<text x="967" y="550" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Standard-library Python, no</text>
+<text x="967" y="570" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">network, 0 runtime</text>
+<text x="967" y="590" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">dependencies.</text>
+<rect x="60" y="566" width="1160" height="72" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
+<text x="90" y="610" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Review architecture on paper, quantify requirements, and inspect gate findings before</text>
+<text x="90" y="639" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">implementation.</text>
+</svg>
