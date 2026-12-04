@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>JoistGate Arcade – Gate Run</title>
+<meta name="description" content="Play Gate Run: sprint along the girders and clear architecture violations in a simulated training game. No tracking; nothing leaves the page.">
+<link rel="canonical" href="https://qidarsarhan.github.io/joistgate/play/">
+<meta property="og:title" content="JoistGate Arcade – Gate Run">
+<meta property="og:description" content="Play Gate Run: sprint along the girders and clear architecture violations in a simulated training game. No tracking; nothing leaves the page.">
+<meta property="og:image" content="https://qidarsarhan.github.io/joistgate/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/joistgate/og.png">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/joistgate/play/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/joistgate/play/">
+<style>
+:root{
+  --bg:#07142b;
+  --ink:#cfe3ff;
+  --cy:#7fe3ff;
+  --ok:#2bd576;
+  --bad:#ff7a59;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.5 system-ui,sans-serif;
+  display:grid;
+  place-items:center;
+  min-height:100vh;
+}
+main{
+  width:min(960px,100%);
+  padding:12px;
+}
+h1{
+  font-size:1.1rem;
+  margin:0 0 6px;
+  letter-spacing:.04em;
+}
+.hud{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.hud span b{color:var(--ok)}
+canvas{
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  background:#05080f;
+  border:2px solid #1d2a44;
+  border-radius:12px;
+  display:block;
+  touch-action:manipulation;
+}
+.bar{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+button{
+  font:inherit;
+  font-weight:700;
+  padding:.7rem 1.1rem;
+  border-radius:10px;
+  border:2px solid currentColor;
+  background:transparent;
+  color:var(--ink);
+  cursor:pointer;
+  min-height:44px;
+}
+button:focus-visible{
+  outline:3px solid var(--cy);
+  outline-offset:3px;
+}
+#pause{color:var(--cy)}
+#start{color:var(--ok)}
+#snd{color:var(--bad)}
+.note{
+  font-size:.85rem;
+  opacity:.8;
+  margin-top:8px;
+}
+#live{
+  position:absolute;
+  left:-9999px;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>JOISTGATE ARCADE – GATE RUN</h1>
+<div class="hud" aria-hidden="true">
+  <span>Score <b id="sc">0</b></span>
+  <span>Combo <b id="cb">x1</b></span>
+  <span>Wave <b id="wv">1</b></span>
+  <span>HP <b id="hp">3</b></span>
+</div>
+<canvas id="c" width="960" height="540"
+        role="img"
+        aria-label="Game area: a hard‑hat runs along steel girders. Pass approved code‑change gates, jump or duck past violations."></canvas>
+<div class="bar">
+  <button id="start">Start (Enter)</button>
+  <button id="pause">Pause (P)</button>
+  <button id="snd" aria-pressed="true">Sound: on (S)</button>
+</div>
+<p class="note">
+  Simulated training exercise, not a real scan result. No tracking; nothing leaves this page.
+</p>
+<div id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const cv = document.getElementById('c');
+  const g = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GROUND_Y = H - 80;
+  const PLAYER_X = 120;
+  const PLAYER_W = 40;
+  const PLAYER_H = 80;
+  const PLAYER_DUCK_H = 50;
+  const JUMP_SPEED = -465;
+  const GRAVITY = 900;
+  const OBSTACLE_W = 120;
+  const COLLECTIBLE_R = 12;
+  const COLORS = {
+    bg:'#07142b',
+    grid:'#0b0f17',
+    ice:'#cfe3ff',
+    cyan:'#7fe3ff',
+    ok:'#2bd576',
+    bad:'#ff7a59',
+    ink:'#cfe3ff'
+  };
+  let snd = true, ac = null;
+  let shake = 0, flash = 0, flashC = '255,122,89';
+  let parts = [], pops = [], rings = [], banner = null;
+  let S = null; // game state
+  let last = 0, running = false, paused = false;
+
+  // ---------- utilities ----------
+  const liveRegion = document.getElementById('live');
+  let liveCooldown = 0;
+  function live(event=''){
+    if(!event && liveCooldown>0) return;
+    liveCooldown = 1;
+    const next = running && S.obstacles.find(o=>!o.passed);
+    const incoming = next ? barrierCue(next) : running ? 'Waiting for a gate.' : '';
+        const status = (S.hp===0?'Final score ':'Score ')+S.score+', lives '+S.hp+' of 3, wave '+S.wave+', combo times '+S.combo+'.';
+    const message = [event,incoming,status].filter(Boolean).join(' ');
+    if(event || liveRegion.textContent!==message) liveRegion.textContent = message;
+  }
+
+  // ---------- audio ----------
+  function AudioCtx(){
+    if(!snd) return null;
+    try{
+      ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+      if(ac.state==='suspended') ac.resume();
+      return ac;
+    }catch(e){ return null; }
+  }
+  function noise(dur,type,f0,f1,vol,pow){
+    const a = AudioCtx(); if(!a) return;
+    const n = a.sampleRate*dur|0;
+    const buf = a.createBuffer(1,n,a.sampleRate);
+    const d = buf.getChannelData(0);
+    for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,pow||2);
+    const src = a.createBufferSource(),
+          filt = a.createBiquadFilter(),
+          gain = a.createGain();
+    filt.type = type;
+    filt.frequency.setValueAtTime(f0,a.currentTime);
+    filt.frequency.exponentialRampToValueAtTime(Math.max(20,f1),a.currentTime+dur);
+    gain.gain.value = vol;
+    src.buffer = buf;
+    src.connect(filt);
+    filt.connect(gain);
+    gain.connect(a.destination);
+    src.start();
+  }
+  function thump(f0,f1,dur,vol){
+    const a = AudioCtx(); if(!a) return;
+    const osc = a.createOscillator(),
+          gain = a.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(f0,a.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(f1,a.currentTime+dur);
+    gain.gain.setValueAtTime(vol,a.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,a.currentTime+dur);
+    osc.connect(gain);
+    gain.connect(a.destination);
+    osc.start();
+    osc.stop(a.currentTime+dur);
+  }
+  function tone(k){
+    switch(k){
+      case 'jumpCue': thump(880,880,.12,.2); break;
+      case 'duckCue': thump(260,260,.18,.25); break;
+      case 'duckClear': thump(390,650,.16,.2); break;
+      case 'jump':   noise(.06,'highpass',5000,2000,.12,3); break;
+      case 'duck':   noise(.05,'bandpass',3200,800,.14,2); break;
+      case 'collect':noise(.04,'highpass',6000,2500,.1,3); thump(200,80,.15,.6); break;
+      case 'hit':    noise(.5,'lowpass',900,60,.5,1.2); thump(90,30,.45,.7); break;
+      case 'wave':   noise(.6,'bandpass',200,3500,.25,.8); break;
+      case 'start':  noise(.25,'bandpass',500,2500,.2,1.5); break;
+      case 'over':   noise(1.1,'lowpass',700,40,.5,1); thump(70,25,.9,.7); break;
+    }
+  }
+
+  // ---------- particles ----------
+  function burst(x,y,col,n){
+    if(RM) return;
+    for(let i=0;i<n;i++){
+      const a = Math.random()*6.283;
+      const s = 60+Math.random()*240;
+      parts.push({x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s-60, l:.8, m:.8, c:col, sh:0});
+    }
+  }
+  function ring(col,big){
+    rings.push({r:10, c:col, l:1, big});
+  }
+  function pop(x,y,t,c){
+    pops.push({x,y,t,l:1,c});
+  }
+
+  // ---------- game data ----------
+  const GATES = [
+    {label:"CREATE INDEX idx_orders_user ON orders (user_id);",valid:false,info:"Will lock writes while building."},
+    {label:"CREATE INDEX CONCURRENTLY idx_orders_user ON orders (user_id);",valid:true},
+    {label:"ALTER TABLE orders ADD CONSTRAINT fk_u FOREIGN KEY (user_id) REFERENCES users(id);",valid:false,info:"Locks rows during validation."},
+    {label:"ALTER TABLE orders ADD CONSTRAINT fk_u FOREIGN KEY (user_id) REFERENCES users(id) NOT VALID;",valid:true},
+    {label:"SET lock_timeout = '3s';",valid:true},
+    {label:"ALTER TABLE orders ADD COLUMN note text;",valid:true},
+    {label:"DROP COLUMN legacy_flag;",valid:false,info:"App still reads column, breakage."},
+    {label:"UPDATE orders SET status = 'archived';",valid:false,info:"Full‑table write."}
+  ];
+
+  function reset(){
+    S = {
+      score:0,
+      combo:1,
+      hp:3,
+      wave:1,
+      totalObstacles:0,
+      passedObstacles:0,
+      clearedObstacles:0,
+      player:{y:GROUND_Y-PLAYER_H, vy:0, duck:false, height:PLAYER_H},
+      obstacles:[],
+      collectibles:[],
+      spawnTimer:0,
+      collectTimer:0
+    };
+    parts=[];pops=[];rings=[];banner=null;
+  }
+  function hud(){
+    document.getElementById('sc').textContent=S.score;
+    document.getElementById('cb').textContent='x'+S.combo;
+    document.getElementById('wv').textContent=S.wave;
+    document.getElementById('hp').textContent=S.hp;
+  }
+
+  // ---------- spawning ----------
+  function speed(){ return 200 + S.wave*30; }
+
+  function barrierCue(o){
+    if(o.type==='open') return 'Next: open gate.';
+    const seconds = Math.max(0,(o.x-PLAYER_X-PLAYER_W/2)/speed());
+    const action = o.type==='low' ? 'Jump before contact.' : 'Hold Down until clear.';
+    return 'Next: '+o.type+' barrier, '+seconds.toFixed(1)+' seconds away. '+action;
+  }
+
+  function barrierBounds(o){
+    return o.type==='low' ? {y:GROUND_Y-40,h:40} : {y:GROUND_Y-150,h:80};
+  }
+
+  function playerTop(){ return S.player.y + PLAYER_H - S.player.height; }
+
+  function spawnObstacle(x){
+    const gate = GATES[(Math.random()*GATES.length)|0];
+    const type = gate.valid ? 'open' :
+                 (Math.random()<0.5 ? 'low' : 'high');
+    S.obstacles.push({x,w:OBSTACLE_W,type,label:gate.label,info:gate.info||'',passed:false});
+    S.totalObstacles++;
+  }
+  function spawnCollectible(){
+    const x = W + Math.random()*200;
+    const y = GROUND_Y - 120 - Math.random()*80;
+    S.collectibles.push({x,y,collected:false});
+  }
+
+  // ---------- player actions ----------
+  function playerJump(){
+    if(S.player.y===GROUND_Y-PLAYER_H && S.player.vy===0 && !S.player.duck){
+      S.player.vy = JUMP_SPEED;
+      tone('jump');
+    }
+  }
+  function playerDuck(start){
+    if(start){
+      if(S.player.y===GROUND_Y-PLAYER_H && S.player.vy===0){
+        S.player.duck = true;
+        S.player.height = PLAYER_DUCK_H;
+        tone('duck');
+      }
+    }else{
+      S.player.duck = false;
+      S.player.height = PLAYER_H;
+    }
+  }
+  function act(id){
+    if(!running) return;
+    if(id==='unduck'){ playerDuck(false); return; }
+    if(paused) return;
+    if(id==='jump') playerJump();
+    else if(id==='duck') playerDuck(true);
+  }
+
+  // ---------- damage ----------
+  function hurt(reason){
+    S.hp--;
+    S.combo=1;
+    flash=1;
+    flashC='255,122,89';
+    shake = RM?0:18;
+    burst(W/2,GROUND_Y-30,'#ff7a59',40);
+    ring('#ff7a59',1);
+    pop(W/2,GROUND_Y-30,reason,'#ff7a59');
+    tone('hit');
+    hud();
+    if(S.hp<=0) endGame(reason);
+    else live(reason+'.');
+  }
+
+  // ---------- game flow ----------
+  function endGame(reason){
+    running = false;
+    tone('over');
+    live(reason+'. Game over.');
+  }
+  function start(){
+    if(running&&!paused) return;
+    reset();
+    running = true;
+    paused = false;
+    updatePauseBtn();
+    hud();
+    tone('start');
+    live('Game started. A high tone cues jump. A low tone cues holding Down until the clear sound.');
+  }
+  function updatePauseBtn(){
+    const b = document.getElementById('pause');
+    if(!b) return;
+    b.textContent = paused ? 'Resume (P)' : 'Pause (P)';
+    b.setAttribute('aria-pressed', paused ? 'true' : 'false');
+  }
+  function togglePause(){
+    if(!running) return;
+    paused = !paused;
+    updatePauseBtn(); live(paused?'Paused.':'Resumed.');
+  }
+  function toggleSnd(){
+    snd = !snd;
+    const b = document.getElementById('snd');
+    b.setAttribute('aria-pressed',snd);
+    b.textContent = 'Sound: '+(snd?'on':'off')+' (M)';
+  }
+
+  // ---------- main loop ----------
+  function loop(ts){
+    requestAnimationFrame(loop);
+    const dt = Math.min(.05,(ts-last)/1000||0);
+    last = ts;
+    if(paused){ draw(0); return; }
+    if(running){
+      // player physics
+      S.player.vy += GRAVITY*dt;
+      S.player.y += S.player.vy*dt;
+      if(S.player.y>GROUND_Y-PLAYER_H){
+        S.player.y = GROUND_Y-PLAYER_H;
+        S.player.vy = 0;
+      }
+      if(S.player.duck && S.player.y!==GROUND_Y-PLAYER_H){
+        playerDuck(false);
+      }
+
+      // obstacle spawning
+      S.spawnTimer -= dt;
+      const previous = S.obstacles[S.obstacles.length-1];
+      if(S.spawnTimer<=0 && (!previous || previous.x+previous.w+speed()*0.75<=W)){
+        spawnObstacle(W);
+        // spawn interval gets shorter with wave but never below 0.8s
+        S.spawnTimer = Math.max(0.8, 2.0 - (S.wave-1)*0.12);
+      }
+
+      // collectible spawning
+      S.collectTimer -= dt;
+      if(S.collectTimer<=0){
+        if(Math.random()<0.3) spawnCollectible();
+        S.collectTimer = 3 + Math.random()*2;
+      }
+
+      // Resolve solid barriers on contact and award clears after the full overlap.
+      const playerLeft = PLAYER_X-PLAYER_W/2;
+      const playerRight = PLAYER_X+PLAYER_W/2;
+      const top = playerTop();
+      const bottom = top+S.player.height;
+      const travel = speed()*dt;
+      for(let i=S.obstacles.length-1;i>=0;i--){
+        const o = S.obstacles[i];
+        const oldX = o.x;
+        o.x -= travel;
+        const right = o.x+o.w;
+        const overlap = o.x<playerRight && right>playerLeft;
+        const crossed = oldX>=playerRight && right<=playerLeft;
+        if(!o.passed && o.type!=='open' && (overlap || crossed)){
+          const barrier = barrierBounds(o);
+          if(top<barrier.y+barrier.h && bottom>barrier.y){
+            o.passed = true;
+            S.passedObstacles++;
+            hurt('Hit '+o.type+' barrier');
+            if(!running){ draw(dt); return; }
+          }
+        }
+        if(!o.passed && right<=playerLeft){
+          o.passed = true;
+          S.passedObstacles++;
+          const pts = (o.type==='open'?10:15)*S.combo;
+          S.score += pts;
+          S.clearedObstacles++;
+          S.combo = Math.min(8,S.combo+1);
+          pop(o.x+o.w/2,GROUND_Y-40,'+'+pts,'#2bd576');
+          ring('#2bd576',false);
+          tone(o.type==='high'?'duckClear':'collect');
+
+          // wave up
+          if(S.score > S.wave*500){
+            S.wave++;
+            banner={t:'WAVE '+S.wave,l:1.5};
+            tone('wave');
+          }
+          hud();
+          live(o.type==='open'?'Open gate cleared.':'Barrier cleared.');
+        }
+        if(o.x+o.w < -50) S.obstacles.splice(i,1);
+      }
+
+      // move collectibles
+      for(let i=S.collectibles.length-1;i>=0;i--){
+        const c = S.collectibles[i];
+        c.x -= travel;
+        if(!c.collected && Math.hypot(c.x-PLAYER_X,c.y-(top+S.player.height/2))<30){
+          c.collected=true;
+          const pts = 20*S.combo;
+          S.score += pts;
+          S.combo = Math.min(8,S.combo+1);
+          pop(c.x,c.y,'+'+pts,'#2bd576');
+          ring('#2bd576',false);
+          tone('collect');
+          hud();
+          live('Bolt collected.');
+        }
+        if(c.x<-50) S.collectibles.splice(i,1);
+      }
+      const next = S.obstacles.find(o=>!o.passed);
+      if(next && next.type!=='open' && !next.cued && next.x<=playerRight+speed()*0.3){
+        next.cued = true;
+        tone(next.type==='low'?'jumpCue':'duckCue');
+      }
+      liveCooldown -= dt;
+      live();
+    }
+    draw(dt);
+  }
+
+  // ---------- rendering ----------
+  function draw(dt){
+    g.save();
+
+    // background gradient
+    const bgGrad = g.createLinearGradient(0,0,0,H);
+    bgGrad.addColorStop(0, COLORS.bg);
+    bgGrad.addColorStop(1, '#0b0f17');
+    g.fillStyle = bgGrad;
+    g.fillRect(0,0,W,H);
+
+    // grid (disabled on reduced motion)
+    if(!RM){
+      g.strokeStyle = COLORS.grid;
+      g.lineWidth = 1;
+      for(let x=0;x<W;x+=40){
+        g.beginPath(); g.moveTo(x,0); g.lineTo(x,H); g.stroke();
+      }
+      for(let y=0;y<H;y+=40){
+        g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke();
+      }
+    }
+
+    // skyline
+    g.fillStyle = COLORS.cyan;
+    g.fillRect(0,0,W,100);
+
+    // ground
+    g.fillStyle = COLORS.ice;
+    g.fillRect(0,GROUND_Y,W,H-GROUND_Y);
+
+    // obstacles
+    if(S){
+      S.obstacles.forEach(o=>{
+        const ox = o.x;
+        if(o.type==='open'){
+          // open gate – dashed rectangle with gradient
+          const grad = g.createLinearGradient(ox,GROUND_Y-150,ox+o.w,GROUND_Y);
+          grad.addColorStop(0, COLORS.ok);
+          grad.addColorStop(1, COLORS.cyan);
+          g.strokeStyle = grad;
+          g.lineWidth = 4;
+          g.setLineDash([8,8]);
+          g.strokeRect(ox,GROUND_Y-150, o.w, 150);
+          g.setLineDash([]);
+          // label
+          g.fillStyle = COLORS.ink;
+          g.font='12px ui-monospace';
+          g.textAlign='center';
+          wrapText(o.label, ox+o.w/2, GROUND_Y-140, o.w-10);
+        }else{
+          // solid barrier with subtle shadow
+          g.shadowColor = 'rgba(0,0,0,.3)';
+          g.shadowBlur = 6;
+          g.fillStyle = COLORS.bad;
+          const barrier = barrierBounds(o);
+          g.fillRect(ox,barrier.y,o.w,barrier.h);
+          g.shadowColor = 'transparent';
+          // label
+          const high = o.type === 'high';
+          g.fillStyle = high ? '#0b1220' : COLORS.ink;
+          g.font = high ? '10px ui-monospace' : '12px ui-monospace';
+          g.textAlign='center';
+          wrapText(o.label, ox+o.w/2, GROUND_Y-(high ? 136 : 80), o.w-10, high ? 12 : 18);
+        }
+      });
+    }
+
+    // collectibles
+    if(S){
+      S.collectibles.forEach(c=>{
+        if(c.collected) return;
+        const grad = g.createRadialGradient(c.x,c.y,2,c.x,c.y, COLLECTIBLE_R);
+        grad.addColorStop(0, COLORS.ok);
+        grad.addColorStop(1, COLORS.cyan);
+        g.fillStyle = grad;
+        g.beginPath();
+        g.arc(c.x,c.y,COLLECTIBLE_R,0,6.283);
+        g.fill();
+      });
+    }
+
+    // player
+    if(S){
+      const py = playerTop();
+      const ph = S.player.height;
+      g.save();
+      g.translate(PLAYER_X, py);
+      // body gradient & shadow
+      if(!RM) {
+        g.shadowColor = 'rgba(0,0,0,.4)';
+        g.shadowBlur = 8;
+        g.shadowOffsetX = 2;
+        g.shadowOffsetY = 2;
+      }
+      const bodyGrad = g.createLinearGradient(-PLAYER_W/2,0,PLAYER_W/2,ph);
+      bodyGrad.addColorStop(0, COLORS.cyan);
+      bodyGrad.addColorStop(1, COLORS.ink);
+      g.fillStyle = bodyGrad;
+      g.fillRect(-PLAYER_W/2,0, PLAYER_W, ph);
+      g.shadowColor = 'transparent';
+      // hard‑hat
+      g.fillStyle = COLORS.bad;
+      g.beginPath();
+      g.moveTo(-PLAYER_W/2,0);
+      g.quadraticCurveTo(0,-ph*0.6, PLAYER_W/2,0);
+      g.lineTo(PLAYER_W/2, -ph*0.2);
+      g.quadraticCurveTo(0,-ph*0.8, -PLAYER_W/2, -ph*0.2);
+      g.closePath();
+      g.fill();
+      g.restore();
+    }
+
+    // flash
+    if(flash>0 && !RM){
+      g.fillStyle = `rgba(${flashC},${flash*.3})`;
+      g.fillRect(0,0,W,H);
+      flash-=dt*3;
+    }
+
+    // shake
+    if(shake>0 && !RM){
+      g.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
+      shake*=.86;
+      if(shake<0.5) shake=0;
+    }
+
+    // rings
+    for(let i=rings.length-1;i>=0;i--){
+      const r = rings[i];
+      r.r += (r.big?520:260)*dt;
+      r.l -= dt*(r.big?1.4:2.4);
+      if(r.l<=0){ rings.splice(i,1); continue; }
+      g.globalAlpha = r.l*.8;
+      g.strokeStyle = r.c;
+      g.lineWidth = r.big?5:3;
+      g.beginPath();
+      g.ellipse(W/2,GROUND_Y-40, r.r, r.r*0.2,0,0,6.283);
+      g.stroke();
+    }
+
+    // particles
+    for(let i=parts.length-1;i>=0;i--){
+      const p = parts[i];
+      p.x += p.vx*dt;
+      p.y += p.vy*dt;
+      p.vy += 460*dt;
+      p.l -= dt;
+      if(p.l<=0){ parts.splice(i,1); continue; }
+      g.globalAlpha = Math.max(0,p.l/p.m);
+      g.fillStyle = p.c;
+      if(p.sh){
+        p.rot = (p.rot||0) + (p.vr||0)*dt;
+        g.save();
+        g.translate(p.x,p.y);
+        g.rotate(p.rot);
+        g.fillRect(-9,-3,18,6);
+        g.restore();
+      }else{
+        g.fillRect(p.x,p.y,4,4);
+      }
+    }
+
+    // floating pop‑ups
+    for(let i=pops.length-1;i>=0;i--){
+      const q = pops[i];
+      q.y -= (RM?0:30)*dt;
+      q.l -= dt*.45;
+      if(q.l<=0){ pops.splice(i,1); continue; }
+      g.globalAlpha = Math.min(1,q.l*1.5);
+      g.fillStyle = q.c;
+      wrapText(q.t, q.x, q.y, 200);
+    }
+
+    // wave banner
+    if(banner){
+      banner.l -= dt;
+      if(banner.l<=0) banner=null;
+      else{
+        const bx = RM?W/2:W/2+Math.max(0,banner.l-1)*900;
+        g.globalAlpha = Math.min(1,banner.l*2);
+        g.fillStyle = COLORS.bad;
+        g.font='900 48px system-ui';
+        g.textAlign='center';
+        g.fillText(banner.t, bx, H/2-20);
+      }
+    }
+
+    // pause overlay / game‑over screen
+    if(!running){
+      g.fillStyle='rgba(5,8,15,.82)';
+      g.fillRect(0,0,W,H);
+      g.fillStyle=COLORS.bad;
+      g.textAlign='center';
+      g.font='800 42px system-ui';
+      if(S && S.hp<=0){
+        const acc = S.passedObstacles ? Math.round(S.clearedObstacles/S.passedObstacles*100) : 0;
+        g.fillText('GATE RUN FAILED',W/2,H/2-80);
+        g.fillStyle=COLORS.ink;
+        g.font='700 24px system-ui';
+        g.fillText('Score: '+S.score, W/2, H/2-40);
+        g.fillText('Accuracy: '+acc+'%', W/2, H/2-10);
+        g.fillStyle=COLORS.bad;
+        g.font='600 16px system-ui';
+        g.fillText('Press Enter to try again.',W/2,H/2+30);
+        g.fillText('Simulated exercise.',W/2,H/2+55);
+      }else{
+        g.fillText('JOISTGATE',W/2,H/2-50);
+        g.fillStyle=COLORS.ink;
+        g.font='600 18px system-ui';
+        g.fillText('Run the hard‑hat, jump low barriers, duck high ones.',W/2,H/2-8);
+        g.fillText('Collect approved bolts, build combos, protect the build.',W/2,H/2+20);
+        g.font='600 14px system-ui'; g.fillText('Touch: tap the top half to jump, hold the bottom half to duck.',W/2,H/2+42); g.font='600 18px system-ui';
+        g.fillStyle=COLORS.bad;
+        g.fillText('Press Enter to start',W/2,H/2+64);
+      }
+    }
+    if(paused && running){
+      g.fillStyle='rgba(5,8,15,.7)';
+      g.fillRect(0,0,W,H);
+      g.fillStyle=COLORS.ink;
+      g.textAlign='center';
+      g.font='800 36px system-ui';
+      g.fillText('PAUSED',W/2,H/2);
+    }
+
+    g.restore();
+  }
+
+  // ---------- text helper ----------
+  function wrapText(t,x,y,maxW,lineHeight=18){
+    const words = t.split(' ');
+    let line = '';
+    let yy = y;
+    for(let i=0;i<words.length;i++){
+      const test = line+words[i]+' ';
+      if(g.measureText(test).width>maxW && line){
+        g.fillText(line,x,yy);
+        line = words[i]+' ';
+        yy+=lineHeight;
+      }else{
+        line = test;
+      }
+    }
+    g.fillText(line,x,yy);
+  }
+
+  // ---------- input ----------
+  document.getElementById('start').onclick = start;
+  document.getElementById('pause').onclick = togglePause;
+  document.getElementById('snd').onclick = toggleSnd;
+
+  addEventListener('keydown', e=>{
+    const k = e.key; const tg=e.target&&e.target.tagName;if((e.key==='Enter'||e.key===' '||e.key==='Spacebar')&&(tg==='BUTTON'||tg==='A'))return;
+    if(k==='Enter' && !running){ start(); e.preventDefault(); }
+    else if(k===' '||k==='ArrowUp'){ act('jump'); e.preventDefault(); }
+    else if(k==='ArrowDown'){ act('duck'); e.preventDefault(); }
+    else if(k==='KeyS' || k==='s' || k==='S'){ toggleSnd(); }
+    else if(k==='p' || k==='P'){ togglePause(); }
+  });
+  addEventListener('keyup', e=>{
+    if(e.key==='ArrowDown'){
+      act('unduck');
+    }
+  });
+  let touchDuck=false;
+  cv.addEventListener('pointerdown', e=>{
+    if(!running) return;
+    if(e.pointerType==='touch'){
+      const r=cv.getBoundingClientRect();
+      if(e.clientY-r.top>r.height/2){ touchDuck=true; act('duck'); }
+      else{ act('jump'); }
+    }
+  });
+  const endTouchDuck=()=>{ if(touchDuck){ touchDuck=false; act('unduck'); } };
+  cv.addEventListener('pointerup', endTouchDuck);
+  cv.addEventListener('pointercancel', endTouchDuck);
+  addEventListener('blur', ()=>{ touchDuck=false; if(S) playerDuck(false); });
+
+  // ---------- init ----------
+  reset();
+  hud();
+  updatePauseBtn();
+  requestAnimationFrame(loop);
+  window.__LW = {act, start, state:()=>S};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="JoistGate. Gate your architecture before you build.">
+<defs>
+  <linearGradient id="paper" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0b3a8f"/><stop offset="1" stop-color="#0a2f73"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0h28" fill="none" stroke="#baf3ff" stroke-opacity=".18"/></pattern>
+</defs>
+<path fill="url(#paper)" d="M0 0h1200v630H0z"/>
+<path fill="url(#grid)" stroke="#baf3ff" stroke-opacity=".55" d="M28 28h1144v574H28z"/>
+<g stroke="#baf3ff" fill="none" opacity=".7">
+  <path d="M823 444V267a126 126 0 0 1 252 0v177m-228 0V267a102 102 0 0 1 204 0v177m-260 0h316m-158-325v344m-144-196h288m-270 177v49m252-49v49m-252-12h252m-240-6-12 6 12 6m228-12 12 6-12 6"/>
+</g>
+<g transform="translate(68 58)"><g fill="none" stroke-width="4" stroke-linecap="square" stroke-linejoin="round"><path stroke="#ffffff" d="M17 59V41a21 21 0 0 1 42 0v18M9 59h58"/><path stroke="#7fe3ff" d="M17 73h42M17 67v12m42-12v12"/></g><path fill="#7fe3ff" d="M32 16h12l-2 12h-8z"/></g>
+<g font-family="Consolas,monospace" font-weight="700">
+  <text x="163" y="114" fill="#fff" font-size="31">JoistGate</text>
+  <text x="69" y="302" fill="#fff" font-size="64">Gate your</text>
+  <text x="69" y="375" fill="#fff" font-size="64">architecture</text>
+  <text x="69" y="448" fill="#baf3ff" font-size="64">before you build.</text>
+  <text x="70" y="565" fill="#d5e5fa" font-size="22">49 deterministic checks · 4 stage gates</text>
+</g>
+<path d="M28 518h1144m-342 0v84" fill="none" stroke="#baf3ff" stroke-opacity=".55"/>
+<text x="852" y="565" fill="#baf3ff" font-family="Consolas,monospace" font-size="22">OmniMesh</text>
+</svg>
