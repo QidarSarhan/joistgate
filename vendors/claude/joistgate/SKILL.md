@@ -4,7 +4,7 @@ description: Turn a product brief into a reviewed architecture spec (requirement
 license: Apache-2.0
 compatibility: Standard-library Python only; Python 3.8 compatibility and Windows execution are unverified. No network access. Agent integration requires installation and script execution support.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   author: Qidar Sarhan
 ---
 
