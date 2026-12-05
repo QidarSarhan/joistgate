@@ -529,43 +529,76 @@ def gen_architecture_svg(src):
 
 def gen_glance_svg(src):
     p = src["product"]
-    w, h = 1280, 760
-    o = _svg_open(w, h, "%s at a glance" % p["display_name"],
-                  "%s. Numbers: %s." % (p["short_description"], "; ".join("%d %s" % (f["value"], f["label"]) for f in p["facts"].values())))
-    o += _text(60, 84, p["display_name"], 52, 800)
-    o += _text(60, 126, p["short_description"], 24, 400, MUTED)
+    brand = p["brand"]
+    background = brand["background"]
+    surface = brand["surface"]
+    primary = brand["primary"]
+    text = brand["text"]
+    muted = brand["muted"]
+    on_primary = brand.get("on_primary", background)
+    w, margin = 1280, 60
+    content_width = w - 2 * margin
+
+    o = _text(margin, 84, p["display_name"], 52, 800, text)
+    subtitle, y = _lines(margin, 126, p["short_description"], content_width // 13, 24, 400, muted)
+    o += subtitle
+
     facts = list(p["facts"].values())
-    cw = (1160 - 20 * (len(facts) - 1)) / len(facts)
+    cw = (content_width - 20 * (len(facts) - 1)) / len(facts)
+    stat_top = round(y) + 2
+    stat_height = 128
+    stat_cards = []
     for i, f in enumerate(facts):
-        x = 60 + i * (cw + 20)
-        o += _rect(round(x), 160, round(cw), 128, "#f8fafc")
-        o += _text(round(x + 24), 232, str(f["value"]), 60, 800, BLUE)
-        body, _ = _lines(round(x + 24), 262, f["label"], max(10, int((cw - 48) / 9.2)), 16.5, 500, MUTED)
-        o += body
-    o += _text(60, 340, "How it works", 24, 700)
+        x = round(margin + i * (cw + 20))
+        body, end = _lines(x + 24, stat_top + 102, f["label"],
+                           max(10, int((cw - 48) / 9.2)), 16.5, 500, muted)
+        stat_height = max(stat_height, round(end) + 12 - stat_top)
+        number = _text(x + 24, stat_top + 72, str(f["value"]), 60, 800, primary)
+        stat_cards.append((x, number + body))
+    for x, body in stat_cards:
+        o += _rect(x, stat_top, round(cw), stat_height, surface, surface) + body
+
+    how_heading = stat_top + stat_height + 52
+    o += _text(margin, how_heading, "How it works", 24, 700, text)
     steps = p["pipeline"]
-    sw = (1160 - 18 * (len(steps) - 1)) / len(steps)
+    sw = (content_width - 18 * (len(steps) - 1)) / len(steps)
+    step_top = how_heading + 22
+    step_height = 168
+    step_cards = []
     for i, st in enumerate(steps):
-        x = round(60 + i * (sw + 18))
-        o += _rect(x, 362, round(sw), 168, "#ffffff", LINE)
-        o += '<circle cx="%d" cy="%d" r="15" fill="%s"/>\n' % (x + 28, 394, BLUE)
-        o += _text(x + 28, 400, str(i + 1), 16, 700, "#ffffff", "middle")
-        t, ny = _lines(x + 52, 400, st["title"], max(10, int((sw - 70) / 10.5)), 18.5, 700)
-        o += t
-        d, _ = _lines(x + 20, max(ny, 438) + 8, st["detail"], max(12, int((sw - 40) / 8.4)), 15, 400, MUTED)
-        o += d
-    o += _text(60, 580, "What it does not do", 22, 700)
-    y = 612
+        x = round(margin + i * (sw + 18))
+        body = '<circle cx="%d" cy="%d" r="15" fill="%s"/>\n' % (x + 28, step_top + 32, primary)
+        body += _text(x + 28, step_top + 38, str(i + 1), 16, 700, on_primary, "middle")
+        title, end = _lines(x + 52, step_top + 38, st["title"],
+                            max(10, int((sw - 70) / 10.5)), 18.5, 700, text)
+        detail, end = _lines(x + 20, max(end, step_top + 76) + 8, st["detail"],
+                             max(12, int((sw - 40) / 8.4)), 15, 400, muted)
+        step_height = max(step_height, round(end) + 12 - step_top)
+        step_cards.append((x, body + title + detail))
+    for x, body in step_cards:
+        o += _rect(x, step_top, round(sw), step_height, surface, surface) + body
+
+    limits_heading = step_top + step_height + 50
+    o += _text(margin, limits_heading, "What it does not do", 22, 700, text)
+    y = limits_heading + 32
     for lim in p["limits"]:
-        top = y
-        body, y = _lines(84, y, lim, 112, 16, 400, MUTED)
+        body, end = _lines(margin + 24, y, lim, 112, 16, 400, muted)
         o += body
-        o += '<circle cx="68" cy="%d" r="4" fill="%s"/>\n' % (top - 5, GREY)
-        y += 6
+        o += '<circle cx="%d" cy="%d" r="4" fill="%s"/>\n' % (margin + 8, round(y) - 5, primary)
+        y = end + 6
+
     names = " · ".join(t for t, _ in _tool_status())
-    o += _text(60, 722, "Works with: " + names, 13, 400, MUTED)
-    o += _text(60, 746, "Apache-2.0 · Python 3.8+ · standard library only", 13, 600, INK)
-    return o + "</svg>\n"
+    footer_size = 13
+    # Reserve one em per character for the footer's tool names.
+    footer, end = _lines(margin, round(y) + 32, "Works with: " + names,
+                         content_width // footer_size, footer_size, 400, muted)
+    license_y = round(end) + 6
+    o += footer
+    o += _text(margin, license_y, "Apache-2.0 · Python 3.8+ · standard library only", footer_size, 600, text)
+    h = license_y + 24
+    desc = "%s. Numbers: %s." % (
+        p["short_description"], "; ".join("%d %s" % (f["value"], f["label"]) for f in facts))
+    return _svg_open(w, h, "%s at a glance" % p["display_name"], desc, background) + o + "</svg>\n"
 
 
 def gen_social_svg(src):

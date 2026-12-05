@@ -104,6 +104,12 @@
         }
     },
     "brand":  {
+                  "background":  "#0b3a8f",
+                  "surface":  "#102746",
+                  "primary":  "#4c8dff",
+                  "text":  "#ffffff",
+                  "muted":  "#d5e5fa",
+                  "on_primary":  "#102746",
                   "accent":  "#a78bfa",
                   "family_line":  false
               }
