@@ -1,6 +1,6 @@
 {
   "name": "joistgate",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Turn a product brief into a reviewed architecture spec (requirements, DDD context map, ADRs with C4 diagrams, SQL schema with tenant isolation and ledger rules, ordered backlog) and check every stage with deterministic gate scripts. Use when designing or reviewing a system architecture, or before generating migrations or application code. ساعدني أحول فكرة المنتج إلى مواصفات معمارية قبل كتابة الكود، وأحدد المتطلبات وحدود DDD وأراجع قرارات ADR ورسومات C4 وتصميم قاعدة البيانات. Not for migration lock reviews, local secret masking, MENA gateway flows, schema equivalence proofs or spreadsheet conversion.",
   "contextFileName": "GEMINI.md"
 }

@@ -7,6 +7,11 @@ Gate 4 handles quoted SQL comment markers and pg_dump key constraints. Malformed
 
 All notable changes are listed here. Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.1.2] - 2026-12-06
+
+- Added visible Website, Arabic site and skills.sh links under the tagline in both READMEs; the sites link back to GitHub and show the skills CLI install command.
+- Updated CI actions to actions/checkout v7 and actions/setup-python v7 (supersedes the Dependabot PRs, which could not edit the generated workflows).
+
 ## [0.1.1] - 2026-12-05
 
 - Fixed the at-a-glance image: it now uses the product's brand colours and its height follows the content, so the limits list no longer overlaps the footer.
