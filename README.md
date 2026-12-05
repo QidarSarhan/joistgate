@@ -2,7 +2,7 @@
 
 **Architecture specs that a script, not an opinion, has checked.** Give your coding agent a product brief; JoistGate walks it through four stages and gate scripts report structural findings before the next stage.
 
-[العربية](README.ar.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[العربية](README.ar.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Website](https://QidarSarhan.github.io/joistgate/) · [Arabic site](https://QidarSarhan.github.io/joistgate/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/joistgate)](https://skills.sh/QidarSarhan/joistgate)
 
 ![JoistGate at a glance](docs/at-a-glance.svg)
 
@@ -111,7 +111,7 @@ Every tool has its own ready-to-copy folder with step-by-step instructions in [`
 | OpenCode | unzip `joistgate-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`) |
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `joistgate-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/joistgate/` or `~/.gemini/config/skills/joistgate/` |
-| skills CLI | `npx skills add QidarSarhan/joistgate --skill joistgate` |
+| skills CLI | `npx skills add QidarSarhan/joistgate` |
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/joistgate/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 

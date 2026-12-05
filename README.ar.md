@@ -2,7 +2,7 @@
 
 **مواصفات معمارية يفحصها سكربت لا رأي شخصي.** تعطي وكيل البرمجة (coding agent) وثيقة المنتج، فيمرّرها عبر أربع مراحل، وكل مرحلة لها بوابة فحص (gate) برمجية تبلغ عن الملاحظات البنيوية قبل المرحلة التالية.
 
-[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md)
+[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md) · [الموقع](https://QidarSarhan.github.io/joistgate/) · [الموقع بالعربية](https://QidarSarhan.github.io/joistgate/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/joistgate)](https://skills.sh/QidarSarhan/joistgate)
 
 ![JoistGate بنظرة سريعة](docs/at-a-glance.svg)
 
@@ -111,7 +111,7 @@ python3 -I scripts/joistgate.py run --config examples/booknook/joistgate.json
 | OpenCode | فك ضغط `joistgate-skill.zip` في `.opencode/skills/` (يقرأ أيضًا `.claude/skills/` و`.agents/skills/`) |
 | GitHub Copilot (CLI والوكيل السحابي ووضع الوكيل في VS Code) | فك ضغط `joistgate-skill.zip` في `.github/skills/` أو `~/.copilot/skills/` |
 | Google Antigravity (IDE والتطبيق وCLI) | انسخ المهارة إلى `.agents/skills/joistgate/` أو `~/.gemini/config/skills/joistgate/` |
-| skills CLI | `npx skills add QidarSarhan/joistgate --skill joistgate` |
+| skills CLI | `npx skills add QidarSarhan/joistgate` |
 | الأدوات التي تقرأ AGENTS.md فقط | انسخ المهارة إلى `.agents/skills/joistgate/` وألحق محتوى `adapters/AGENTS.snippet.md` بملف `AGENTS.md` |
 | ChatGPT / Gemini / محادثات الويب الأخرى | الصق محتوى `adapters/chat-prompt.md`؛ شغّل السكربتات محليًا ثم الصق ناتجها في المحادثة |
 
