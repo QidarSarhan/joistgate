@@ -4,13 +4,13 @@ description: Turn a product brief into a reviewed architecture spec (requirement
 license: Apache-2.0
 compatibility: Standard-library Python only; Python 3.8 compatibility and Windows execution are unverified. No network access. Agent integration requires installation and script execution support.
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
   author: Qidar Sarhan
 ---
 
 # JoistGate
 
-A four-stage architecture pipeline. Each stage produces one artifact in a fixed, machine-checkable format, and a gate script checks it before the next stage starts. The gates are scripts, not opinions: a gate passes only when `scripts/joistgate.py` says `PASSED`.
+A four-stage architecture pipeline. Each stage produces its artifacts (one or more files) in a fixed, machine-checkable format, and a gate script checks it before the next stage starts. The gates are scripts, not opinions: a gate passes only when `scripts/joistgate.py` says `PASSED`.
 
 ## Pipeline
 

@@ -85,14 +85,14 @@ The local test labels below follow the vendor index. The limits record that real
 | Tool | Tested vs untested |
 |---|---|
 | Claude.ai | Untested, vendor docs only |
-| Claude Code | Layout checked against the vendor documentation (not run in a live agent session). Live registry install unverified until publication. |
+| Claude Code | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
 | ChatGPT | Untested, vendor docs only |
-| OpenAI Codex | Layout checked against the vendor documentation (not run in a live agent session). Live registry install unverified until publication. |
+| OpenAI Codex | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
 | Gemini | Untested, vendor docs only |
-| Gemini CLI | Layout checked against the vendor documentation (not run in a live agent session). Live registry install unverified until publication. |
-| OpenCode | Layout checked against the vendor documentation (not run in a live agent session). Live registry install unverified until publication. |
-| GitHub Copilot | Layout checked against the vendor documentation (not run in a live agent session). Live registry install unverified until publication. |
-| skills CLI | Layout checked against the vendor documentation (not run in a live agent session). Live registry install unverified until publication. |
+| Gemini CLI | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
+| OpenCode | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
+| GitHub Copilot | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
+| skills CLI | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
 | Google Antigravity | Untested, vendor docs only |
 
 ## Install

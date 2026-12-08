@@ -6,12 +6,12 @@ Open the folder for your tool and follow its `INSTALL.md`. Every folder is gener
 | Tool | Folder | Checked |
 |---|---|---|
 | Claude.ai (web, desktop, mobile) | `claude/` | vendor docs only |
-| Claude Code (CLI, desktop, IDE) | `claude-code/` | layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
+| Claude Code (CLI, desktop, IDE) | `claude-code/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
 | ChatGPT (web, desktop, mobile) | `chatgpt/` | vendor docs only |
-| OpenAI Codex (CLI, IDE extension, app) | `codex/` | layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
+| OpenAI Codex (CLI, IDE extension, app) | `codex/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
 | Gemini (web and app, Gems) | `gemini/` | vendor docs only |
-| Gemini CLI | `gemini-cli/` | layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
-| OpenCode | `opencode/` | layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
-| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
-| skills CLI (skills.sh) | `skills-cli/` | layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
+| Gemini CLI | `gemini-cli/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
+| OpenCode | `opencode/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
+| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
+| skills CLI (skills.sh) | `skills-cli/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
 | Google Antigravity (IDE, app, CLI) | `antigravity/` | vendor docs only |
