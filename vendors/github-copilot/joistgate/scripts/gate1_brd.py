@@ -1,7 +1,7 @@
 """Gate 1: Business Requirements Document (BRD) and epics."""
 import re
 
-from common import Report, read_text, section_body, table_rows, headings
+from common import Report, section_body, table_rows, headings
 
 GATE = "GATE_1_BRD"
 
@@ -56,10 +56,9 @@ def _items(body):
 
 
 def check(path):
-    text = read_text(path)
-    lines = text.splitlines()
     rep = Report(GATE, CHECKS)
-    rep.add_input(path)
+    text = rep.read_text(path)
+    lines = text.splitlines()
 
     # G1-01 actors
     body, _ = section_body(lines, ["actor", "stakeholder"])

@@ -34,7 +34,7 @@ class ClaimAlignment(unittest.TestCase):
         for filename in evidence["files"]:
             self.assertTrue((ROOT / filename).is_file(), filename)
         self.assertIn("records effective Gate 4 options", self.skill)
-        self.assertIn("does not record the full command-line invocation", self.skill)
+        self.assertIn("Retain the command-line invocation alongside the stamp", self.skill)
         self.assertNotIn("omits runtime options", self.skill)
         implementation = (ROOT / "skills/joistgate/scripts/common.py").read_text(encoding="utf-8")
         self.assertIn('"options": self.options', implementation.split("def stamp(self):", 1)[1])

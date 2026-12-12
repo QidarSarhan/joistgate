@@ -117,7 +117,7 @@ python3 -I skills/joistgate/scripts/joistgate.py run --config skills/joistgate/e
 
 ### Agent Plugins 1.0 layout — بنية الإضافة
 
-تتبع الحزمة بنية Agent Plugins 1.0.0: ملف `plugin.json` في الجذر ومهارة تُكتشف تلقائيًا في `skills/joistgate/SKILL.md`. لا تتضمن خوادم MCP، لذا لا يوجد `mcp.json`.
+تتبع الحزمة بنية Agent Plugins 1.0.0: ملف `plugin.json` في الجذر وملف المهارة `skills/joistgate/SKILL.md`. للتحقق من اكتشاف المهارة، ثبّتها في عميلك وشغّل مثال البدء السريع. لا تتضمن خوادم MCP، لذا لا يوجد `mcp.json`.
 
 <!-- install:end -->
 

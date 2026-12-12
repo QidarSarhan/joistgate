@@ -1,6 +1,6 @@
 # Launch kit (generated)
 
-Use after the repository is public. Replace `QidarSarhan/joistgate` with the real repository first. Every number below comes from `product.json`.
+Promotional drafts for `QidarSarhan/joistgate`. Every number below comes from `product.json`.
 
 ## One-line tagline
 

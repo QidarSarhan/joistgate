@@ -1,7 +1,7 @@
 """Gate 2: Domain-driven design boundaries, checked on a context-map manifest (JSON)."""
 import re
 
-from common import Report, read_json, ArchError
+from common import Report, ArchError
 
 GATE = "GATE_2_DDD"
 
@@ -25,11 +25,10 @@ LEDGER_NAME = re.compile(r"ledger|accounting", re.I)
 
 
 def check(path):
-    data = read_json(path)
+    rep = Report(GATE, CHECKS)
+    data = rep.read_json(path)
     if not isinstance(data, dict) or not isinstance(data.get("contexts"), list):
         raise ArchError("%s must be an object with a 'contexts' list" % path)
-    rep = Report(GATE, CHECKS)
-    rep.add_input(path)
 
     contexts = data["contexts"]
     names = []

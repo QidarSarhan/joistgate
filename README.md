@@ -117,7 +117,7 @@ Bundles (`joistgate-skill.zip`, `joistgate-claude-plugin.zip`, `joistgate-gemini
 
 ### Agent Plugins 1.0 layout
 
-The package follows the [Agent Plugins 1.0.0 layout](https://agent-plugins.org): root `plugin.json` and an auto-discovered skill at `skills/joistgate/SKILL.md`. It ships no MCP servers, so there is no `mcp.json`.
+The package follows the [Agent Plugins 1.0.0 layout](https://agent-plugins.org) with a root `plugin.json` and the skill file at `skills/joistgate/SKILL.md`. To verify discovery, install it in your client and run the Quick Start example. It ships no MCP servers, so there is no `mcp.json`.
 
 <!-- install:end -->
 

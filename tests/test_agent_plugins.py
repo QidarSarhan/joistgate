@@ -112,6 +112,13 @@ class AgentPluginsLayoutTest(unittest.TestCase):
             self.assertEqual(block.count("### Agent Plugins 1.0 layout"), 1)
             self.assertIn("plugin.json", block)
             self.assertIn("mcp.json", block)
+            self.assertIn("skills/joistgate/SKILL.md", block)
+            if filename == "README.md":
+                self.assertIn("To verify discovery, install it in your client", block)
+                self.assertNotIn("auto-discovered skill", block)
+            else:
+                self.assertIn("للتحقق من اكتشاف المهارة", block)
+                self.assertNotIn("واكتشاف المهارة تلقائيًا", block)
 
 
 if __name__ == "__main__":

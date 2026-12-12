@@ -21,7 +21,7 @@ A four-stage architecture pipeline. Each stage produces its artifacts (one or mo
 | 3. Decisions and diagrams | `adr/*.md`, `c4.md` | `gate3 --adr adr --c4 c4.md` |
 | 4. Data and plan | `schema.sql`, `erd.md`, `backlog.json` | `gate4 --sql schema.sql --erd erd.md --backlog backlog.json` |
 
-Run all four from one config file: `python3 -I scripts/joistgate.py run --config joistgate.json`. On Windows use `py -3 -I` (or `python -I`) in place of `python3 -I`. See `references/limits.md` for test coverage.
+Run all four from one config file with `python3 -I scripts/joistgate.py run --config joistgate.json`. The config requires `brd`, `contexts`, `adr_dir`, `c4`, and `sql`. On Windows use `py -3 -I` (or `python -I`) in place of `python3 -I`. See `references/limits.md` for test coverage.
 
 ## How to work
 
@@ -29,11 +29,11 @@ Run all four from one config file: `python3 -I scripts/joistgate.py run --config
 2. For the current stage, write the artifact. Formats are in `references/formats.md`.
 3. Run the gate. Fix every `ERROR`; read each `WARN` and decide. Repeat until the gate prints `PASSED`.
 4. Move to the next stage. Later stages must stay consistent with earlier ones (the aggregate roots in `contexts.json` own the tables in `schema.sql`; the containers in `c4.md` match the contexts).
-5. When the user needs a run record, run with `--stamp FILE`. A stamp is written only for a passed gate and records check IDs and input SHA-256 hashes. It is unsigned, records effective Gate 4 options, and can list substantively skipped checks. It does not record the full command-line invocation; retain that alongside the stamp (see `references/limits.md`).
+5. Use `--stamp FILE` with an individual gate, or `run --config joistgate.json --out-dir DIR` for records from all four gates. A stamp is written only for a passed gate and records check IDs and input SHA-256 hashes. It is unsigned, records effective Gate 4 options, and can list substantively skipped checks. Retain the command-line invocation alongside the stamp (see `references/limits.md`).
 
 ## When a gate rejects
 
-Read the findings, fix the artifact, and rerun. To hand a rejection to another agent or person, run with `--rollback FILE`: it writes an envelope listing each failed check and the fix needed. Do not edit a stamp or write one by hand.
+Read the findings, fix the artifact, and rerun. Use `--rollback FILE` with an individual gate, or use `--out-dir DIR` with `run`. Each rejected gate produces an envelope listing the failed checks and the fixes needed. Do not edit a stamp or write one by hand.
 
 ## What the gates do and do not prove
 
@@ -66,7 +66,7 @@ A pass means no blocking errors were reported by implemented checks. Five of 49 
 From the repository root, check the sample requirements document with Gate 1.
 
 ```sh
-python3 -I scripts/joistgate.py gate1 --brd docs/demo/brd-vague.md
+python3 -I skills/joistgate/scripts/joistgate.py gate1 --brd docs/demo/brd-vague.md
 ```
 
 Recorded output excerpt.

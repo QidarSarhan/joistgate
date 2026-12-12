@@ -8,9 +8,12 @@ import datetime
 import hashlib
 import json
 import os
+import stat
+from pathlib import Path
 
 ERROR = "error"
 WARN = "warn"
+MAX_INPUT_BYTES = 4 * 1024 * 1024
 
 SCOPE_NOTE = (
     "Automated structural checks only. A PASSED gate means the artifacts are "
@@ -22,27 +25,63 @@ class ArchError(Exception):
     """Unreadable or malformed input (usage problem, not a gate failure)."""
 
 
-def read_text(path):
+def project_path(base, value):
     try:
-        with open(path, "r", encoding="utf-8") as fh:
-            return fh.read()
-    except (OSError, UnicodeDecodeError) as exc:
+        resolved = (Path(base) / value).resolve()
+        resolved.relative_to(base)
+    except ValueError:
+        raise ArchError("path must stay under project base: %s" % value) from None
+    except RuntimeError as exc:
+        raise ArchError("cannot resolve %s: %s" % (value, exc)) from None
+    return resolved
+
+
+def _read_bytes(path, limit):
+    try:
+        before = os.stat(path)
+        if not stat.S_ISREG(before.st_mode):
+            raise ArchError("not a regular input file: %s" % path)
+        with open(path, "rb", opener=_open_input) as fh:
+            opened = os.fstat(fh.fileno())
+            if not os.path.samestat(before, opened):
+                raise ArchError("input changed while opening: %s" % path)
+            data = fh.read(limit + 1)
+            after = os.fstat(fh.fileno())
+            if (opened.st_size, opened.st_mtime_ns, opened.st_ctime_ns) != (
+                after.st_size, after.st_mtime_ns, after.st_ctime_ns
+            ):
+                raise ArchError("input changed while reading: %s" % path)
+    except OSError as exc:
+        raise ArchError("cannot read %s: %s" % (path, exc)) from None
+    if len(data) > limit:
+        raise ArchError("input exceeds size limit of %d bytes: %s" % (limit, path))
+    return data
+
+
+def _open_input(path, flags):
+    return os.open(path, flags | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0))
+
+
+def _decode_text(path, data):
+    try:
+        return data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    except UnicodeDecodeError as exc:
         raise ArchError("cannot read %s: %s" % (path, exc)) from None
 
 
-def read_json(path):
+def read_text(path):
+    return _decode_text(path, _read_bytes(Path(path).resolve(), MAX_INPUT_BYTES))
+
+
+def _parse_json(path, text):
     try:
-        return json.loads(read_text(path))
+        return json.loads(text)
     except json.JSONDecodeError as exc:
         raise ArchError("invalid JSON in %s: %s" % (path, exc)) from None
 
 
-def sha256_file(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+def read_json(path):
+    return _parse_json(path, read_text(path))
 
 
 class Report:
@@ -51,12 +90,24 @@ class Report:
         self.checks = checks  # id -> one-line description
         self.findings = []
         self.inputs = {}
+        self.input_paths = set()
+        self.input_bytes = 0
         self.options = {}
         self.skipped = {}  # check id -> reason; skipped checks are never reported as run
 
-    def add_input(self, path):
-        if os.path.isfile(path):
-            self.inputs[os.path.basename(path)] = sha256_file(path)
+    def read_text(self, path, base=None, total_limit=None):
+        resolved = Path(path).resolve() if base is None else project_path(base, path)
+        limit = MAX_INPUT_BYTES
+        if total_limit is not None:
+            limit = min(limit, total_limit - self.input_bytes)
+        data = _read_bytes(resolved, limit)
+        self.inputs[os.path.basename(path)] = hashlib.sha256(data).hexdigest()
+        self.input_paths.add(resolved)
+        self.input_bytes += len(data)
+        return _decode_text(path, data)
+
+    def read_json(self, path):
+        return _parse_json(path, self.read_text(path))
 
     def _add(self, cid, severity, where, message):
         if cid not in self.checks:

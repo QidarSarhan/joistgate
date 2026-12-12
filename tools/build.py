@@ -796,7 +796,7 @@ def gen_launch_md(src):
     repo = p["repo"]
     return """# Launch kit (generated)
 
-Use after the repository is public. Replace `%(repo)s` with the real repository first. Every number below comes from `product.json`.
+Promotional drafts for `%(repo)s`. Every number below comes from `product.json`.
 
 ## One-line tagline
 
@@ -924,7 +924,7 @@ def gen_install_block_ar(src):
     if not repo_is_real(src):
         lines += ["", "> استبدل `%s` بالمستودع المنشور عند توفره." % repo]
     lines += ["", "### Agent Plugins 1.0 layout — بنية الإضافة", "",
-              "تتبع الحزمة بنية Agent Plugins 1.0.0: ملف `plugin.json` في الجذر ومهارة تُكتشف تلقائيًا في `skills/%s/SKILL.md`. لا تتضمن خوادم MCP، لذا لا يوجد `mcp.json`." % n,
+              "تتبع الحزمة بنية Agent Plugins 1.0.0: ملف `plugin.json` في الجذر وملف المهارة `skills/%s/SKILL.md`. للتحقق من اكتشاف المهارة، ثبّتها في عميلك وشغّل مثال البدء السريع. لا تتضمن خوادم MCP، لذا لا يوجد `mcp.json`." % n,
               "", INSTALL_END]
     return "\n".join(lines)
 
@@ -954,10 +954,7 @@ def gen_install_block(src, lang="en"):
     lines += ["", "Bundles (`%s-skill.zip`, `%s-claude-plugin.zip`, `%s-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file." % (n, n, n)]
 
     lines += ["", "### Agent Plugins 1.0 layout", ""]
-    if lang == "ar":
-        lines += ["تتبع الحزمة تخطيط Agent Plugins 1.0.0: ملف `plugin.json` في الجذر واكتشاف المهارة تلقائيًا من `skills/%s/SKILL.md`. لا تتضمن خوادم MCP، لذا لا يوجد `mcp.json`." % n]
-    else:
-        lines += ["The package follows the [Agent Plugins 1.0.0 layout](https://agent-plugins.org): root `plugin.json` and an auto-discovered skill at `skills/%s/SKILL.md`. It ships no MCP servers, so there is no `mcp.json`." % n]
+    lines += ["The package follows the [Agent Plugins 1.0.0 layout](https://agent-plugins.org) with a root `plugin.json` and the skill file at `skills/%s/SKILL.md`. To verify discovery, install it in your client and run the Quick Start example. It ships no MCP servers, so there is no `mcp.json`." % n]
     lines += ["", INSTALL_END]
     return "\n".join(lines)
 

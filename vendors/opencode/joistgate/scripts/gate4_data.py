@@ -7,7 +7,7 @@ It reads DDL text only; it never connects to a database.
 import json
 import re
 
-from common import Report, read_text, read_json, split_args, ArchError
+from common import Report, read_json, split_args, ArchError
 
 GATE = "GATE_4_ERD"
 
@@ -358,8 +358,7 @@ def _check_sql(rep, path, model, ledger_tables, shared_tables, tenancy, tenant_c
 
 
 def _check_erd(rep, erd_path, model):
-    text = read_text(erd_path)
-    rep.add_input(erd_path)
+    text = rep.read_text(erd_path)
     blocks = re.findall(r"```mermaid\s*\n(.*?)```", text, re.S)
     blocks = [b for b in blocks if b.strip().startswith("erDiagram")]
     if not blocks:
@@ -408,8 +407,7 @@ def _task_dependencies(task):
 
 
 def _check_backlog(rep, path):
-    data = read_json(path)
-    rep.add_input(path)
+    data = rep.read_json(path)
     tasks = data.get("tasks") if isinstance(data, dict) else None
     if not isinstance(tasks, list) or not tasks:
         rep.error("G4-13", path, "Backlog must be {\"tasks\": [...]} with at least one task.")
@@ -457,8 +455,7 @@ def _check_backlog(rep, path):
 
 def check(sql_path, erd_path=None, backlog_path=None, ledger_tables=None, shared_tables=(), tenancy="rls", tenant_col="tenant_id"):
     rep = Report(GATE, CHECKS)
-    rep.add_input(sql_path)
-    model = parse_sql(read_text(sql_path))
+    model = parse_sql(rep.read_text(sql_path))
     lt = {x.strip().lower() for x in ledger_tables} if ledger_tables else None
     shared = {x.strip().lower() for x in shared_tables}
     rep.options = {"tenancy": tenancy, "tenant_col": tenant_col,

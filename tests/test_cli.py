@@ -11,7 +11,8 @@ CLI = os.path.join(SCRIPTS, "joistgate.py")
 
 
 def run(*args, cwd=None):
-    return subprocess.run([sys.executable, "-I", CLI, *args], capture_output=True, text=True, cwd=cwd)
+    return subprocess.run([sys.executable, "-I", CLI, *args], capture_output=True,
+                          text=True, encoding="utf-8", cwd=cwd)
 
 
 class Cli(SandboxCase):

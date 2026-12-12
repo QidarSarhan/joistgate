@@ -4,11 +4,11 @@ The Mermaid check is a structural linter for the C4 subset, not a renderer.
 Run mermaid-cli (mmdc) in CI as well if you need a full parse.
 """
 import datetime
-import glob
 import os
 import re
+from pathlib import Path
 
-from common import Report, read_text, split_args, unquote, ArchError
+from common import Report, split_args, unquote, ArchError
 
 GATE = "GATE_3_ADR_C4"
 
@@ -172,16 +172,23 @@ def _parse_c4(rep, block, label):
 
 def check(adr_dir, c4_path):
     rep = Report(GATE, CHECKS)
-    adr_files = sorted(glob.glob(os.path.join(adr_dir, "*.md")))
-    if not os.path.isdir(adr_dir) or not adr_files:
+    adr_base = Path(adr_dir).resolve()
+    adr_files = []
+    if adr_base.is_dir():
+        with os.scandir(adr_base) as entries:
+            for entry in entries:
+                if not entry.name.startswith(".") and os.path.normcase(entry.name).endswith(".md"):
+                    if len(adr_files) == 256:
+                        raise ArchError("ADR directory exceeds the limit of 256 Markdown files: %s" % adr_dir)
+                    adr_files.append(entry.name)
+    if not adr_files:
         raise ArchError("no ADR files (*.md) found in %s" % adr_dir)
     adr_texts = []
-    for p in adr_files:
-        t = read_text(p)
-        rep.add_input(p)
+    for name in sorted(adr_files):
+        p = os.path.join(adr_dir, name)
+        t = rep.read_text(adr_base / name, base=adr_base, total_limit=16 * 1024 * 1024)
         adr_texts.append(t)
         _check_adr(rep, p, t)
-    rep.add_input(c4_path)
 
     joined = " ".join(adr_texts).lower()
     titles = " ".join(ln.lower() for t in adr_texts for ln in t.splitlines() if ln.startswith("# "))
@@ -194,7 +201,7 @@ def check(adr_dir, c4_path):
         if not re.search(rx, titles):
             rep.warn("G3-05", "adr/", "No ADR title covers %s." % label)
 
-    c4 = read_text(c4_path)
+    c4 = rep.read_text(c4_path)
     blocks = _mermaid_blocks(c4)
     if not blocks:
         rep.error("G3-06", c4_path, "No ```mermaid blocks found.")
