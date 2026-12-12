@@ -19,12 +19,12 @@ class ClaimAlignment(unittest.TestCase):
         frontmatter, body = self.skill[4:].split("\n---", 1)
         compatibility = next(line for line in frontmatter.splitlines()
                              if line.startswith("compatibility:"))
-        self.assertIn("Python 3.8 compatibility and Windows execution are unverified", compatibility)
+        self.assertIn("CI targets Python 3.8 and Windows", compatibility)
         self.assertNotIn("Python 3.8+", compatibility)
-        self.assertIn("Windows execution is unverified; a suggested invocation", body)
+        self.assertIn("On Windows use", body)
         self.assertIn("`py -3 -I` (or `python -I`)", body)
-        self.assertIn("Python 3.8 compatibility is also unverified", body)
-        self.assertIn("Python 3.8 compatibility and Windows execution are unverified",
+        self.assertIn("for test coverage", body)
+        self.assertIn("CI targets Python 3.8 and Windows",
                       " ".join(self.product["limits"]))
 
     def test_stamp_claim_has_local_evidence_and_matches_skill(self):

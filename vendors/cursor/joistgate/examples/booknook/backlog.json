@@ -1,0 +1,15 @@
+{
+  "tasks": [
+    {"id": "T1", "title": "Migrations: tenants, accounts, listings, RLS policies", "layer": "migration", "depends_on": []},
+    {"id": "T2", "title": "Migrations: orders, order_lines, payments, outbox_events", "layer": "migration", "depends_on": ["T1"]},
+    {"id": "T3", "title": "Migrations: journal tables, append-only and balance triggers", "layer": "migration", "depends_on": ["T1"]},
+    {"id": "T4", "title": "Order repository with tenant scoping", "layer": "repository", "depends_on": ["T2"]},
+    {"id": "T5", "title": "Ledger repository (insert-only)", "layer": "repository", "depends_on": ["T3"]},
+    {"id": "T6", "title": "Order service and outbox writer", "layer": "service", "depends_on": ["T4"]},
+    {"id": "T7", "title": "Payment callback handler: verify, dedupe on (txn id, state), advance state", "layer": "service", "depends_on": ["T4", "T5"]},
+    {"id": "T8", "title": "Orders API and payment webhook endpoint", "layer": "api", "depends_on": ["T6", "T7"]},
+    {"id": "T9", "title": "Checkout and order status pages", "layer": "ui", "depends_on": ["T8"]},
+    {"id": "T10", "title": "End-to-end test: duplicate and out-of-order payment callbacks", "layer": "test", "depends_on": ["T8"]},
+    {"id": "T11", "title": "Tenant isolation test: cross-tenant reads return nothing", "layer": "test", "depends_on": ["T4"]}
+  ]
+}

@@ -5,13 +5,14 @@ Open the folder for your tool and follow its `INSTALL.md`. Every folder is gener
 
 | Tool | Folder | Checked |
 |---|---|---|
+| Cursor | `cursor/` | vendor docs only |
 | Claude.ai (web, desktop, mobile) | `claude/` | vendor docs only |
-| Claude Code (CLI, desktop, IDE) | `claude-code/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
+| Claude Code (CLI, desktop, IDE) | `claude-code/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
 | ChatGPT (web, desktop, mobile) | `chatgpt/` | vendor docs only |
-| OpenAI Codex (CLI, IDE extension, app) | `codex/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
+| OpenAI Codex (CLI, IDE extension, app) | `codex/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
 | Gemini (web and app, Gems) | `gemini/` | vendor docs only |
-| Gemini CLI | `gemini-cli/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
-| OpenCode | `opencode/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
-| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
-| skills CLI (skills.sh) | `skills-cli/` | layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
+| Gemini CLI | `gemini-cli/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
+| OpenCode | `opencode/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
+| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
+| skills CLI (skills.sh) | `skills-cli/` | Repository file layout only. Follow the install steps below and ask the client to run the README example. |
 | Google Antigravity (IDE, app, CLI) | `antigravity/` | vendor docs only |

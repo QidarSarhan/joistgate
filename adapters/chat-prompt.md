@@ -23,7 +23,7 @@ A four-stage architecture pipeline. Each stage produces its artifacts (one or mo
 | 3. Decisions and diagrams | `adr/*.md`, `c4.md` | `gate3 --adr adr --c4 c4.md` |
 | 4. Data and plan | `schema.sql`, `erd.md`, `backlog.json` | `gate4 --sql schema.sql --erd erd.md --backlog backlog.json` |
 
-Run all four from one config file: `python3 -I scripts/joistgate.py run --config joistgate.json`. Windows execution is unverified; a suggested invocation is `py -3 -I` (or `python -I`) in place of `python3 -I`. See `references/limits.md`; Python 3.8 compatibility is also unverified.
+Run all four from one config file: `python3 -I scripts/joistgate.py run --config joistgate.json`. On Windows use `py -3 -I` (or `python -I`) in place of `python3 -I`. See `references/limits.md` for test coverage.
 
 ## How to work
 

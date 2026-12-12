@@ -307,13 +307,16 @@ def gen_chat_prompt(src):
 #   chat      chat-prompt.md (+ the skill folder to upload where the chat can run code)
 #   none      nothing to copy
 # `status`: "tested" = layout checked against vendor documentation, without live registry evidence.
-# "docs" = paths taken from the vendor's documentation, not run here.
+# Vendor status labels describe the scope of the repository layout checks.
 VENDORS = [
+    {"dir": "cursor", "title": "Cursor", "layout": "skill", "status": "docs",
+     "steps": ["Copy `{name}` to `.cursor/skills/{name}` in your project.",
+               "Open the project and ask Cursor to run the README example."]},
     {"dir": "claude", "title": "Claude.ai (web, desktop, mobile)", "layout": "skill", "status": "docs",
      "steps": ["Zip the `{name}` folder so that `{name}/SKILL.md` is inside the zip (or use `dist/{name}-skill.zip` from a release).",
                "Claude.ai: Settings > Capabilities > Skills > Upload skill, and choose the zip.",
                "Ask for the task; Claude loads the skill when the request matches its description."],
-     "note": "Skill upload needs a plan with Skills and code execution enabled. Not tested here."},
+     "note": "Skill upload needs a plan with Skills and code execution enabled. Try the README example after setup."},
     {"dir": "claude-code", "title": "Claude Code (CLI, desktop, IDE)", "layout": "plugin", "status": "tested",
      "steps": ["Plugin (recommended): `/plugin marketplace add {repo}` then `/plugin install {name}@{name}`.",
                "Or skill only: copy `skill/{name}` to `.claude/skills/{name}` (project) or `~/.claude/skills/{name}` (all projects).",
@@ -323,7 +326,7 @@ VENDORS = [
      "steps": ["Create a Project or a custom GPT and paste `chat-prompt.md` into its instructions (or paste it at the start of a chat).",
                "If your plan has Code Interpreter / data analysis: upload the `{name}` folder (zipped) to the same place so the scripts can run.",
                "Without code execution, ChatGPT writes the output and gives you the exact command to run locally; paste the result back."],
-     "note": "ChatGPT has no skill folder discovery that this repository can verify. The prompt carries the full workflow. Not tested here."},
+     "note": "ChatGPT has no skill folder discovery that this repository can verify. The prompt carries the full workflow. Try the README example after setup."},
     {"dir": "codex", "title": "OpenAI Codex (CLI, IDE extension, app)", "layout": "skill", "status": "tested",
      "steps": ["Copy `{name}` to `.agents/skills/{name}` (project) or `~/.agents/skills/{name}` (all projects).",
                "Windows user folder: `%USERPROFILE%\\.agents\\skills\\{name}`.",
@@ -332,7 +335,7 @@ VENDORS = [
      "steps": ["Create a Gem and paste `chat-prompt.md` into its instructions (or paste it at the start of a chat).",
                "Upload the `{name}` folder files as Gem knowledge if you want the references available.",
                "Gemini cannot run the scripts for you here: it gives you the command, you run it locally and paste the output back."],
-     "note": "No skill discovery in the web app. Not tested here."},
+     "note": "No skill discovery in the web app. Try the README example after setup."},
     {"dir": "gemini-cli", "title": "Gemini CLI", "layout": "extension", "status": "tested",
      "steps": ["Extension: `gemini extensions install https://github.com/{repo}` (or point it at the local `extension/` folder).",
                "Or skill only: copy `extension/skills/{name}` to `.gemini/skills/{name}` (project) or `~/.gemini/skills/{name}`.",
@@ -352,7 +355,7 @@ VENDORS = [
      "steps": ["Copy `{name}` to `.agents/skills/{name}` in your workspace (the older `.agent/skills/` still works).",
                "For all workspaces copy it to `~/.gemini/config/skills/{name}` (Windows: `%USERPROFILE%\\.gemini\\config\\skills\\{name}`; the older `~/.gemini/antigravity/skills/` is still read).",
                "Open the Customizations menu in the agent side panel and check that `{name}` is listed."],
-     "note": "Paths come from Google's Antigravity skills documentation. Antigravity itself was not run here."},
+     "note": "Paths come from Google's Antigravity skills documentation. Open the project and ask Antigravity to use the skill on the README example."},
 ]
 
 
@@ -367,8 +370,8 @@ def _skill_files(src):
 
 def _vendor_install_md(src, v):
     fmt = {"name": src["name"], "repo": src["product"]["repo"]}
-    status = ("layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session."
-              if v["status"] == "tested" else "Taken from the vendor's documentation; not run in this repository's checks.")
+    status = ("Repository file layout only. Follow the install steps below and ask the client to run the README example."
+              if v["status"] == "tested" else "Vendor documentation only. Follow the steps below and try the README example.")
     lines = ["<!-- Generated by tools/build.py from product.json; do not edit. -->",
              "# %s with %s" % (src["product"]["display_name"], v["title"]), "",
              "Status: %s" % status, ""]
@@ -413,7 +416,7 @@ def gen_vendors(src):
              "so they cannot drift apart (`python3 -I tools/build.py --check` fails if one does)." % n, "",
              "| Tool | Folder | Checked |", "|---|---|---|"]
     for v in VENDORS:
-        index.append("| %s | `%s/` | %s |" % (v["title"], v["dir"], "layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session." if v["status"] == "tested" else "vendor docs only"))
+        index.append("| %s | `%s/` | %s |" % (v["title"], v["dir"], "Repository file layout only. Follow the install steps below and ask the client to run the README example." if v["status"] == "tested" else "vendor docs only"))
     files["vendors/README.md"] = ("\n".join(index) + "\n").encode("utf-8")
     return files
 
@@ -523,7 +526,7 @@ def gen_architecture_svg(src):
     o += '<circle cx="60" cy="620" r="7" fill="%s"/>\n' % GREEN
     o += _text(78, 625, "installed and listed by the real tool in our checks", 14.5, 400, MUTED)
     o += '<circle cx="60" cy="650" r="7" fill="%s"/>\n' % GREY
-    o += _text(78, 655, "paths from the vendor's documentation, not run here", 14.5, 400, MUTED)
+    o += _text(78, 655, "paths from vendor documentation", 14.5, 400, MUTED)
     return o + "</svg>\n"
 
 
@@ -908,6 +911,7 @@ def gen_install_block_ar(src):
         ("Gemini CLI", "`gemini extensions install https://github.com/%s`، أو فك ضغط المهارة في `.gemini/skills/`" % repo),
         ("OpenCode", "فك ضغط `%s-skill.zip` في `.opencode/skills/` (يقرأ أيضًا `.claude/skills/` و`.agents/skills/`)" % n),
         ("GitHub Copilot (CLI والوكيل السحابي ووضع الوكيل في VS Code)", "فك ضغط `%s-skill.zip` في `.github/skills/` أو `~/.copilot/skills/`" % n),
+        ("Cursor", "انسخ مجلد المهارة إلى `.cursor/skills/%s/`" % n),
         ("Google Antigravity (IDE والتطبيق وCLI)", "انسخ المهارة إلى `.agents/skills/%s/` أو `~/.gemini/config/skills/%s/`" % (n, n)),
         ("skills CLI", "`npx skills add %s`" % repo),
         ("الأدوات التي تقرأ AGENTS.md فقط", "انسخ المهارة إلى `.agents/skills/%s/` وألحق محتوى `adapters/AGENTS.snippet.md` بملف `AGENTS.md`" % n),
@@ -916,11 +920,11 @@ def gen_install_block_ar(src):
     lines = [INSTALL_START, "", "لكل أداة مجلد جاهز للنسخ مع تعليمات خطوة بخطوة في [`vendors/`](vendors/README.md).", "",
              "| الأداة | التثبيت |", "|---|---|"]
     lines += ["| %s | %s |" % r for r in rows]
-    lines += ["", "يمكن بناء الحزم (`%s-skill.zip` و`%s-claude-plugin.zip` و`%s-gemini-extension.zip`) بالأمر `python3 -I tools/build.py --dist` في `dist/` مع ملف `SHA256SUMS`. لم يُنشر أي إصدار بعد." % (n, n, n)]
+    lines += ["", "يمكن بناء الحزم (`%s-skill.zip` و`%s-claude-plugin.zip` و`%s-gemini-extension.zip`) بالأمر `python3 -I tools/build.py --dist` في `dist/` مع ملف `SHA256SUMS`." % (n, n, n)]
     if not repo_is_real(src):
         lines += ["", "> استبدل `%s` بالمستودع المنشور عند توفره." % repo]
     lines += ["", "### Agent Plugins 1.0 layout — بنية الإضافة", "",
-              "تتبع الحزمة بنية Agent Plugins 1.0.0: ملف `plugin.json` في الجذر ومهارة تُكتشف تلقائيًا في `skills/%s/SKILL.md`. لا تتضمن خوادم MCP، لذا لا يوجد `mcp.json`. لم يتم التحقق من التثبيت الفعلي لدى أي عميل." % n,
+              "تتبع الحزمة بنية Agent Plugins 1.0.0: ملف `plugin.json` في الجذر ومهارة تُكتشف تلقائيًا في `skills/%s/SKILL.md`. لا تتضمن خوادم MCP، لذا لا يوجد `mcp.json`." % n,
               "", INSTALL_END]
     return "\n".join(lines)
 
@@ -938,6 +942,7 @@ def gen_install_block(src, lang="en"):
         ("Gemini CLI", "`gemini extensions install https://github.com/%s`, or unzip the skill into `.gemini/skills/`" % repo),
         ("OpenCode", "unzip `%s-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`)" % n),
         ("GitHub Copilot (CLI, cloud agent, VS Code agent mode)", "unzip `%s-skill.zip` into `.github/skills/` or `~/.copilot/skills/`" % n),
+        ("Cursor", "copy the skill folder to `.cursor/skills/%s/`" % n),
         ("Google Antigravity (IDE, app, CLI)", "copy the skill to `.agents/skills/%s/` or `~/.gemini/config/skills/%s/`" % (n, n)),
         ("skills CLI", "`npx skills add %s`" % repo),
         ("Tools that read only AGENTS.md", "copy the skill to `.agents/skills/%s/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md`" % n),
@@ -946,14 +951,13 @@ def gen_install_block(src, lang="en"):
     lines = [INSTALL_START, "", "Every tool has its own ready-to-copy folder with step-by-step instructions in [`vendors/`](vendors/README.md).", "",
              "| Tool | Install |", "|---|---|"]
     lines += ["| %s | %s |" % r for r in rows]
-    lines += ["", "Bundles (`%s-skill.zip`, `%s-claude-plugin.zip`, `%s-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. No release has been published yet." % (n, n, n)]
-    if not repo_is_real(src):
-        lines += ["", "> Replace `%s` with the published repository once it exists." % repo]
+    lines += ["", "Bundles (`%s-skill.zip`, `%s-claude-plugin.zip`, `%s-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file." % (n, n, n)]
+
     lines += ["", "### Agent Plugins 1.0 layout", ""]
     if lang == "ar":
-        lines += ["تتبع الحزمة تخطيط Agent Plugins 1.0.0: ملف `plugin.json` في الجذر واكتشاف المهارة تلقائيًا من `skills/%s/SKILL.md`. لا تتضمن خوادم MCP، لذا لا يوجد `mcp.json`. لم يتم التحقق من التثبيت الفعلي لدى أي عميل." % n]
+        lines += ["تتبع الحزمة تخطيط Agent Plugins 1.0.0: ملف `plugin.json` في الجذر واكتشاف المهارة تلقائيًا من `skills/%s/SKILL.md`. لا تتضمن خوادم MCP، لذا لا يوجد `mcp.json`." % n]
     else:
-        lines += ["The package follows the [Agent Plugins 1.0.0 layout](https://agent-plugins.org): root `plugin.json` and an auto-discovered skill at `skills/%s/SKILL.md`. It ships no MCP servers, so there is no `mcp.json`. Live client installation is unverified." % n]
+        lines += ["The package follows the [Agent Plugins 1.0.0 layout](https://agent-plugins.org): root `plugin.json` and an auto-discovered skill at `skills/%s/SKILL.md`. It ships no MCP servers, so there is no `mcp.json`." % n]
     lines += ["", INSTALL_END]
     return "\n".join(lines)
 
@@ -1099,7 +1103,7 @@ def main(argv=None):
     else:
         print("build: wrote %d of %d generated files" % (len(stale), len(files)))
     if not repo_is_real(src):
-        print("build: WARN product.json repo is still a placeholder: %s" % src["product"]["repo"], file=sys.stderr)
+        print("build: WARN set product.json repo to the GitHub owner/repository for release builds; current value: %s" % src["product"]["repo"], file=sys.stderr)
     if args.dist:
         names = build_dist(src, os.path.join(ROOT, "dist"))
         print("build: dist/ " + ", ".join(names + ["SHA256SUMS"]))

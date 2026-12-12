@@ -51,10 +51,10 @@
 <text x="84" y="684" font-size="16" font-weight="400" fill="#d5e5fa" text-anchor="start">Unsigned stamps record effective Gate 4 options and identified skips; they do not prove effective isolation or</text>
 <text x="84" y="706" font-size="16" font-weight="400" fill="#d5e5fa" text-anchor="start">ledger integrity.</text>
 <circle cx="68" cy="679" r="4" fill="#4c8dff"/>
-<text x="84" y="733" font-size="16" font-weight="400" fill="#d5e5fa" text-anchor="start">Python 3.8 compatibility and Windows execution are unverified. Malformed JSON syntax and many wrong shapes exit</text>
-<text x="84" y="755" font-size="16" font-weight="400" fill="#d5e5fa" text-anchor="start">with a usage error; others appear as gate findings.</text>
+<text x="84" y="733" font-size="16" font-weight="400" fill="#d5e5fa" text-anchor="start">CI targets Python 3.8 and Windows. Malformed JSON syntax and many wrong shapes exit with a usage error; others</text>
+<text x="84" y="755" font-size="16" font-weight="400" fill="#d5e5fa" text-anchor="start">appear as gate findings.</text>
 <circle cx="68" cy="728" r="4" fill="#4c8dff"/>
-<text x="60" y="815" font-size="13" font-weight="400" fill="#d5e5fa" text-anchor="start">Works with: Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini CLI ·</text>
-<text x="60" y="833" font-size="13" font-weight="400" fill="#d5e5fa" text-anchor="start">OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
+<text x="60" y="815" font-size="13" font-weight="400" fill="#d5e5fa" text-anchor="start">Works with: Cursor · Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini</text>
+<text x="60" y="833" font-size="13" font-weight="400" fill="#d5e5fa" text-anchor="start">CLI · OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
 <text x="60" y="856" font-size="13" font-weight="600" fill="#ffffff" text-anchor="start">Apache-2.0 · Python 3.8+ · standard library only</text>
 </svg>

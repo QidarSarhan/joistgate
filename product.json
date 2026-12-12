@@ -50,7 +50,7 @@
                    "Passing means no blocking errors were reported. Numeric and money-name heuristics can miss defects.",
                    "C4 checks are structural. PostgreSQL-style DDL is read without execution or validation of effective RLS roles.",
                    "Unsigned stamps record effective Gate 4 options and identified skips; they do not prove effective isolation or ledger integrity.",
-                   "Python 3.8 compatibility and Windows execution are unverified. Malformed JSON syntax and many wrong shapes exit with a usage error; others appear as gate findings."
+                   "CI targets Python 3.8 and Windows. Malformed JSON syntax and many wrong shapes exit with a usage error; others appear as gate findings."
                ],
     "story":  {
                   "problem":  "Architecture documents can contain structural mistakes. Illustrative examples include vague requirements, two owners for one aggregate and money stored as floats.",

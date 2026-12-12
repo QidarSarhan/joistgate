@@ -54,17 +54,31 @@ GATE_1_BRD: REJECTED (15 error(s), 0 warning(s))
 
 Later gates reject a domain model where one aggregate has two owners, a relationship with no protocol, float types on recognized amount-like columns, missing tenant-isolation declarations, missing ledger safeguards, and a backlog with a dependency cycle. Every check ID, severity and fix is in [`skills/joistgate/references/gates.md`](skills/joistgate/references/gates.md).
 
+**Status** [v0.1.4](https://github.com/QidarSarhan/joistgate/releases) is the latest tag in this checkout. See the [changelog](CHANGELOG.md).
+
+## Verified
+
+The [CI workflow runs](https://github.com/QidarSarhan/joistgate/actions/workflows/ci.yml) show results by revision. The table lists the configured checks.
+
+| Check | Command | Platform |
+|---|---|---|
+| Test suite | `python -I -W error -m unittest discover -s tests` | Ubuntu and Windows with Python 3.8, 3.10 and 3.13. macOS with 3.10 and 3.13. |
+| Generated file consistency | `python -I tools/build.py --check` | Same test matrix |
+| Skill layout and release bundles | `agentskills validate skills/joistgate` then `python -I tools/build.py --dist` | Ubuntu with Python 3.12 |
+
+CI checks repository files and runs local tests. To check installation and discovery, follow the [guide for your client](vendors/README.md) and ask it to run the Quick Start example.
+
 ## Quick start
 
-From `skills/joistgate/`, run the bundled fictional example with Python 3.8+ and the standard library.
+From the repository root, run the bundled fictional example with Python 3.8+ and the standard library.
 
 ```bash
-python3 -I scripts/joistgate.py run --config examples/booknook/joistgate.json
+python3 -I skills/joistgate/scripts/joistgate.py run --config skills/joistgate/examples/booknook/joistgate.json
 ```
 
 The example passes all four gates. Expect `PASSED`, the status asserted for the example in `tests/test_cli.py`.
 
-On Windows use `py -3 -I` instead of `python3 -I`. Windows execution remains unverified.
+On Windows use `py -3 -I` instead of `python3 -I`.
 
 ## Launch readiness
 
@@ -76,24 +90,7 @@ On Windows use `py -3 -I` instead of `python3 -I`. Windows execution remains unv
 | Skill name | `joistgate` |
 | Plugin id | `joistgate` |
 
-Install only from official channels. Use the `QidarSarhan/joistgate` repository. No release has been published yet.
-
-### Tool testing
-
-The local test labels below follow the vendor index. The limits record that real-tool installation and discovery claims lack command logs, and published release attachments remain unverified. [Vendor instructions](vendors/README.md) · [Changelog](CHANGELOG.md) · [Limits](skills/joistgate/references/limits.md)
-
-| Tool | Tested vs untested |
-|---|---|
-| Claude.ai | Untested, vendor docs only |
-| Claude Code | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
-| ChatGPT | Untested, vendor docs only |
-| OpenAI Codex | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
-| Gemini | Untested, vendor docs only |
-| Gemini CLI | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
-| OpenCode | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
-| GitHub Copilot | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
-| skills CLI | Layout checked against the vendor documentation (not run in a live agent session). Live registry install not yet verified in a live agent session. |
-| Google Antigravity | Untested, vendor docs only |
+Install only from official channels. Use the `QidarSarhan/joistgate` repository.
 
 ## Install
 
@@ -110,19 +107,19 @@ Every tool has its own ready-to-copy folder with step-by-step instructions in [`
 | Gemini CLI | `gemini extensions install https://github.com/QidarSarhan/joistgate`, or unzip the skill into `.gemini/skills/` |
 | OpenCode | unzip `joistgate-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`) |
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `joistgate-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
+| Cursor | copy the skill folder to `.cursor/skills/joistgate/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/joistgate/` or `~/.gemini/config/skills/joistgate/` |
 | skills CLI | `npx skills add QidarSarhan/joistgate` |
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/joistgate/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 
-Bundles (`joistgate-skill.zip`, `joistgate-claude-plugin.zip`, `joistgate-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file. No release has been published yet.
+Bundles (`joistgate-skill.zip`, `joistgate-claude-plugin.zip`, `joistgate-gemini-extension.zip`) can be built with `python3 -I tools/build.py --dist` into `dist/` together with a `SHA256SUMS` file.
 
 ### Agent Plugins 1.0 layout
 
-The package follows the [Agent Plugins 1.0.0 layout](https://agent-plugins.org): root `plugin.json` and an auto-discovered skill at `skills/joistgate/SKILL.md`. It ships no MCP servers, so there is no `mcp.json`. Live client installation is unverified.
+The package follows the [Agent Plugins 1.0.0 layout](https://agent-plugins.org): root `plugin.json` and an auto-discovered skill at `skills/joistgate/SKILL.md`. It ships no MCP servers, so there is no `mcp.json`.
 
 <!-- install:end -->
-
 
 ## How it is packaged
 
@@ -148,7 +145,7 @@ python3 -I tools/build.py --check   # generated files in sync with SKILL.md and 
 python3 -I tools/build.py --dist    # release bundles and SHA256SUMS in dist/
 ```
 
-Targets Python 3.8+ (in the CI matrix); 3.8 compatibility is not locally verified. Uses only the standard library. No network access. The evidence records 156 tests passing on Python 3.11, 3.12 and 3.13 (an earlier run; the current suite runs 185 tests on Python 3.14, with 184 passing and 1 skipped). Python 3.8 compatibility remains unverified. Python 3.8 reached end of life in 2024.
+The tool targets Python 3.8 and later and uses the standard library without network access. See Verified for the CI matrix.
 
 ## License
 

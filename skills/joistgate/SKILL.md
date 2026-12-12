@@ -2,7 +2,7 @@
 name: joistgate
 description: Turn a product brief into a reviewed architecture spec (requirements, DDD context map, ADRs with C4 diagrams, SQL schema with tenant isolation and ledger rules, ordered backlog) and check every stage with deterministic gate scripts. Use when designing or reviewing a system architecture, or before generating migrations or application code. ساعدني أحول فكرة المنتج إلى مواصفات معمارية قبل كتابة الكود، وأحدد المتطلبات وحدود DDD وأراجع قرارات ADR ورسومات C4 وتصميم قاعدة البيانات. Not for migration lock reviews, local secret masking, MENA gateway flows, schema equivalence proofs or spreadsheet conversion.
 license: Apache-2.0
-compatibility: Standard-library Python only; Python 3.8 compatibility and Windows execution are unverified. No network access. Agent integration requires installation and script execution support.
+compatibility: Standard-library Python only; CI targets Python 3.8 and Windows. No network access. Agent integration requires installation and script execution support.
 metadata:
   version: "0.1.4"
   author: Qidar Sarhan
@@ -21,7 +21,7 @@ A four-stage architecture pipeline. Each stage produces its artifacts (one or mo
 | 3. Decisions and diagrams | `adr/*.md`, `c4.md` | `gate3 --adr adr --c4 c4.md` |
 | 4. Data and plan | `schema.sql`, `erd.md`, `backlog.json` | `gate4 --sql schema.sql --erd erd.md --backlog backlog.json` |
 
-Run all four from one config file: `python3 -I scripts/joistgate.py run --config joistgate.json`. Windows execution is unverified; a suggested invocation is `py -3 -I` (or `python -I`) in place of `python3 -I`. See `references/limits.md`; Python 3.8 compatibility is also unverified.
+Run all four from one config file: `python3 -I scripts/joistgate.py run --config joistgate.json`. On Windows use `py -3 -I` (or `python -I`) in place of `python3 -I`. See `references/limits.md` for test coverage.
 
 ## How to work
 

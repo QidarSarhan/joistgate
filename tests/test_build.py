@@ -167,9 +167,9 @@ class VendorFoldersTest(unittest.TestCase):
 
     def test_only_tested_tools_claim_to_be_tested(self):
         for tool in ("claude", "chatgpt", "gemini", "antigravity"):
-            self.assertIn("not run", _read("vendors/%s/INSTALL.md" % tool), tool)
+            self.assertIn("Vendor documentation only.", _read("vendors/%s/INSTALL.md" % tool), tool)
         for tool in ("claude-code", "codex", "gemini-cli", "opencode", "github-copilot", "skills-cli"):
-            self.assertIn("layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session.", _read("vendors/%s/INSTALL.md" % tool), tool)
+            self.assertIn("Repository file layout only.", _read("vendors/%s/INSTALL.md" % tool), tool)
 
 
 class SkillSelfContainedTest(unittest.TestCase):

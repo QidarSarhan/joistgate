@@ -139,7 +139,7 @@ class Report:
     def text(self):
         lines = ["%s: %s (%d error(s), %d warning(s))" % (self.gate, self.status, len(self.errors), len(self.warnings))]
         if self.skipped:
-            lines.append("  NOTE  not run: %s" % ", ".join("%s (%s)" % kv for kv in sorted(self.skipped.items())))
+            lines.append("  NOTE  skipped: %s" % ", ".join("%s (%s)" % kv for kv in sorted(self.skipped.items())))
         for f in self.findings:
             lines.append("  %-5s %s [%s] %s" % (f["severity"].upper(), f["id"], f["where"], f["message"]))
         return "\n".join(lines)

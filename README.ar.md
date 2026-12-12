@@ -54,17 +54,31 @@ GATE_1_BRD: REJECTED (15 error(s), 0 warning(s))
 
 البوابات التالية ترفض نموذجًا فيه تجمّع (aggregate) له مالكان، أو علاقة بلا بروتوكول، أو نوع float (عدد بفاصلة عائمة) في عمود يتعرف الفاحص على اسمه بوصفه اسمًا لمبلغ مالي، أو غياب تصريحات عزل المستأجرين، أو غياب تصريحات حماية دفتر الحسابات، أو خطة فيها حلقة اعتمادية. ترد معرّفات الفحوص ودرجات خطورتها وطرق إصلاحها في [<code dir="ltr">skills/joistgate/references/gates.md</code>](skills/joistgate/references/gates.md).
 
+**الحالة** [v0.1.4](https://github.com/QidarSarhan/joistgate/releases) وفق وسوم المستودع. راجع [سجل التغييرات](CHANGELOG.md).
+
+## التحقق
+
+تعرض [سجلات CI](https://github.com/QidarSarhan/joistgate/actions/workflows/ci.yml) نتائج كل تشغيل. يوضح الجدول الفحوص المعرّفة في سير العمل.
+
+| الفحص | الأمر | المنصة |
+|---|---|---|
+| الاختبارات | `python -I -W error -m unittest discover -s tests` | Ubuntu وWindows مع Python 3.8 و3.10 و3.13، وmacOS مع 3.10 و3.13 |
+| تطابق الملفات المولّدة | `python -I tools/build.py --check` | مصفوفة الاختبارات نفسها |
+| بنية المهارة وحزم الإصدار | `agentskills validate skills/joistgate` ثم `python -I tools/build.py --dist` | Ubuntu مع Python 3.12 |
+
+لاختبار التثبيت الفعلي، اتبع [دليل أداتك](vendors/README.md) واطلب منها تشغيل مثال البدء السريع. يقتصر CI على ملفات المستودع والاختبارات المحلية.
+
 ## البدء السريع
 
-من المجلد `skills/joistgate/`، شغّل المثال الخيالي المرفق باستخدام Python 3.8 فما فوق والمكتبة القياسية.
+من جذر المستودع، شغّل المثال الخيالي المرفق باستخدام Python 3.8 فما فوق والمكتبة القياسية.
 
 ```bash
-python3 -I scripts/joistgate.py run --config examples/booknook/joistgate.json
+python3 -I skills/joistgate/scripts/joistgate.py run --config skills/joistgate/examples/booknook/joistgate.json
 ```
 
 يجتاز المثال البوابات الأربع. توقّع الحالة `PASSED` التي يتحقق منها اختبار المثال في `tests/test_cli.py`.
 
-على Windows استخدم `py -3 -I` بدل `python3 -I`. تشغيل Windows ما زال غير متحقق منه.
+على Windows استخدم `py -3 -I` بدل `python3 -I`.
 
 ## جاهزية الإطلاق
 
@@ -76,24 +90,7 @@ python3 -I scripts/joistgate.py run --config examples/booknook/joistgate.json
 | اسم المهارة | `joistgate` |
 | معرّف الإضافة | `joistgate` |
 
-ثبّت من القنوات الرسمية فقط. استخدم المستودع `QidarSarhan/joistgate`. لم يُنشر أي إصدار بعد.
-
-### اختبار الأدوات
-
-تتبع تسميات الاختبار المحلي أدناه فهرس الأدوات. تسجل وثيقة الحدود أن ادعاءات التثبيت والاكتشاف بالأدوات الفعلية تفتقر إلى سجلات الأوامر، وأن مرفقات الإصدارات المنشورة ما زالت غير متحقق منها. [تعليمات الأدوات](vendors/README.md) · [سجل التغييرات](CHANGELOG.md) · [الحدود](skills/joistgate/references/limits.md)
-
-| الأداة | ما اختُبر وما لم يُختبر |
-|---|---|
-| Claude.ai | غير مختبرة، تعليمات المورّد فقط |
-| Claude Code | فُحص التخطيط بالاستناد إلى تعليمات المورّد دون تشغيل في جلسة وكيل حية. التثبيت من السجل الفعلي لم يُتحقق منه بعد في جلسة وكيل حية. |
-| ChatGPT | غير مختبرة، تعليمات المورّد فقط |
-| OpenAI Codex | فُحص التخطيط بالاستناد إلى تعليمات المورّد دون تشغيل في جلسة وكيل حية. التثبيت من السجل الفعلي لم يُتحقق منه بعد في جلسة وكيل حية. |
-| Gemini | غير مختبرة، تعليمات المورّد فقط |
-| Gemini CLI | فُحص التخطيط بالاستناد إلى تعليمات المورّد دون تشغيل في جلسة وكيل حية. التثبيت من السجل الفعلي لم يُتحقق منه بعد في جلسة وكيل حية. |
-| OpenCode | فُحص التخطيط بالاستناد إلى تعليمات المورّد دون تشغيل في جلسة وكيل حية. التثبيت من السجل الفعلي لم يُتحقق منه بعد في جلسة وكيل حية. |
-| GitHub Copilot | فُحص التخطيط بالاستناد إلى تعليمات المورّد دون تشغيل في جلسة وكيل حية. التثبيت من السجل الفعلي لم يُتحقق منه بعد في جلسة وكيل حية. |
-| skills CLI | فُحص التخطيط بالاستناد إلى تعليمات المورّد دون تشغيل في جلسة وكيل حية. التثبيت من السجل الفعلي لم يُتحقق منه بعد في جلسة وكيل حية. |
-| Google Antigravity | غير مختبرة، تعليمات المورّد فقط |
+ثبّت من القنوات الرسمية فقط. استخدم المستودع `QidarSarhan/joistgate`.
 
 ## التثبيت
 
@@ -110,19 +107,19 @@ python3 -I scripts/joistgate.py run --config examples/booknook/joistgate.json
 | Gemini CLI | `gemini extensions install https://github.com/QidarSarhan/joistgate`، أو فك ضغط المهارة في `.gemini/skills/` |
 | OpenCode | فك ضغط `joistgate-skill.zip` في `.opencode/skills/` (يقرأ أيضًا `.claude/skills/` و`.agents/skills/`) |
 | GitHub Copilot (CLI والوكيل السحابي ووضع الوكيل في VS Code) | فك ضغط `joistgate-skill.zip` في `.github/skills/` أو `~/.copilot/skills/` |
+| Cursor | انسخ مجلد المهارة إلى `.cursor/skills/joistgate/` |
 | Google Antigravity (IDE والتطبيق وCLI) | انسخ المهارة إلى `.agents/skills/joistgate/` أو `~/.gemini/config/skills/joistgate/` |
 | skills CLI | `npx skills add QidarSarhan/joistgate` |
 | الأدوات التي تقرأ AGENTS.md فقط | انسخ المهارة إلى `.agents/skills/joistgate/` وألحق محتوى `adapters/AGENTS.snippet.md` بملف `AGENTS.md` |
 | ChatGPT / Gemini / محادثات الويب الأخرى | الصق محتوى `adapters/chat-prompt.md`؛ شغّل السكربتات محليًا ثم الصق ناتجها في المحادثة |
 
-يمكن بناء الحزم (`joistgate-skill.zip` و`joistgate-claude-plugin.zip` و`joistgate-gemini-extension.zip`) بالأمر `python3 -I tools/build.py --dist` في `dist/` مع ملف `SHA256SUMS`. لم يُنشر أي إصدار بعد.
+يمكن بناء الحزم (`joistgate-skill.zip` و`joistgate-claude-plugin.zip` و`joistgate-gemini-extension.zip`) بالأمر `python3 -I tools/build.py --dist` في `dist/` مع ملف `SHA256SUMS`.
 
 ### Agent Plugins 1.0 layout — بنية الإضافة
 
-تتبع الحزمة بنية Agent Plugins 1.0.0: ملف `plugin.json` في الجذر ومهارة تُكتشف تلقائيًا في `skills/joistgate/SKILL.md`. لا تتضمن خوادم MCP، لذا لا يوجد `mcp.json`. لم يتم التحقق من التثبيت الفعلي لدى أي عميل.
+تتبع الحزمة بنية Agent Plugins 1.0.0: ملف `plugin.json` في الجذر ومهارة تُكتشف تلقائيًا في `skills/joistgate/SKILL.md`. لا تتضمن خوادم MCP، لذا لا يوجد `mcp.json`.
 
 <!-- install:end -->
-
 
 ## كيفية إعداد الحزمة
 
@@ -150,10 +147,7 @@ python3 -I tools/build.py --check   # generated files in sync with SKILL.md and 
 python3 -I tools/build.py --dist    # release bundles and SHA256SUMS in dist/
 ```
 
-يستهدف Python 3.8 فما فوق (ضمن مصفوفة التكامل المستمر)؛ لم يُتحقق محليًا من التوافق مع 3.8. يستخدم مكتبة Python القياسية فقط، بلا اتصال بالشبكة. الرخصة Apache-2.0. راجع ملف [LICENSE](LICENSE).
-
-يسجل الدليل نجاح 156 اختبارًا على Python 3.11 و3.12 و3.13 في تشغيل سابق. وعلى Python 3.14، نجح 184 اختبارًا من أصل 185، وتُخطّي اختبار واحد. توافق 3.8 وتشغيل Windows غير متحقق منهما. انتهى دعم 3.8 الرسمي في 2024.
-
+تستهدف الأداة Python 3.8 فأحدث وتستخدم المكتبة القياسية بلا اتصال بالشبكة. راجع جدول التحقق.
 
 ## سلوك أداة الفحص
 

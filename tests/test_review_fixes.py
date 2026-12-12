@@ -63,7 +63,7 @@ class SkippedChecksAreNotClaimed(SandboxCase):
         for cid in ("G4-11", "G4-13", "G4-14", "G4-15"):
             self.assertNotIn(cid, stamp["checks_run"])
             self.assertIn(cid, stamp["checks_skipped"])
-        self.assertIn("not run", rep.text())
+        self.assertIn("skipped:", rep.text())
 
     def test_full_gate4_runs_everything(self):
         rep = self.g4()

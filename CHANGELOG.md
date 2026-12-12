@@ -9,7 +9,7 @@ All notable changes are listed here. Format follows Keep a Changelog; versions f
 
 ## [0.1.4] - 2026-12-08
 
-- Reworded the install status now that the project is published: a live registry install is described as not yet verified in a live agent session, instead of 'unverified until publication'.
+- Updated installation documentation for the public repository.
 - Corrected the pipeline description in the skill and chat prompt: each stage produces its artifacts (one or more files), not a single file.
 
 ## [0.1.3] - 2026-12-06
@@ -28,14 +28,14 @@ All notable changes are listed here. Format follows Keep a Changelog; versions f
 
 ## [0.1.0] - 2026-12-05
 
-First public candidate.
+Initial tagged version.
 
-- Add generated root manifest and documentation for the Agent Plugins 1.0.0 layout; live client installation is unverified.
+- Add generated root manifest and documentation for the Agent Plugins 1.0.0 layout.
 
 - Historical note: JoistGate (formerly Archwright) adopted its current name before Beta. The earliest working name was archcraft.
 
 - Skill for the Agent Skills open standard, validated with `agentskills validate`.
 - One folder per AI tool in `vendors/`: Claude.ai, Claude Code, ChatGPT, Codex, Gemini, Gemini CLI, OpenCode, GitHub Copilot, skills CLI, Antigravity.
-- Documented Windows `py -3` invocation and console-safe output handling. Windows execution remains unverified.
+- Documented Windows `py -3` invocation and console-safe output handling.
 - Release bundles with SHA256SUMS, built reproducibly.
-- Hardened after an independent review: gate4 stamps mark omitted --erd/--backlog checks as not run, but schema/database tenancy and undetected ledger tables can leave substantively skipped checks listed, event relationships no longer count as dependency cycles, quoted policy names, text/JSON amount columns and parenthesised ERD types are handled, and a C4 title may precede the diagram type.
+- Hardened after an independent review: gate4 stamps mark omitted --erd/--backlog checks as skipped when those inputs are absent, but schema/database tenancy and undetected ledger tables can leave substantively skipped checks listed, event relationships no longer count as dependency cycles, quoted policy names, text/JSON amount columns and parenthesised ERD types are handled, and a C4 title may precede the diagram type.

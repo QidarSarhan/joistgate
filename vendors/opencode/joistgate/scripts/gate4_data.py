@@ -317,7 +317,7 @@ def _check_sql(rep, path, model, ledger_tables, shared_tables, tenancy, tenant_c
             if tname not in model["rls"] or not model["policies"].get(tname):
                 rep.error("G4-03", tname, "Enable row-level security and add a policy (ALTER TABLE ... ENABLE ROW LEVEL SECURITY; CREATE POLICY ...).")
     else:
-        rep.skip("G4-03", "tenancy '%s': tenant_id/RLS checks not run" % tenancy)
+        rep.skip("G4-03", "tenancy '%s': tenant_id and RLS checks require row tenancy" % tenancy)
         rep.warn("G4-03", path, "Tenancy '%s': tenant_id/RLS checks skipped; isolation must be proven at schema/database level." % tenancy)
 
     # G4-04 / G4-05 / G4-07 ledger

@@ -1,0 +1,10 @@
+{
+  "brd": "brd.md",
+  "contexts": "contexts.json",
+  "adr_dir": "adr",
+  "c4": "c4.md",
+  "sql": "schema.sql",
+  "erd": "erd.md",
+  "backlog": "backlog.json",
+  "tenancy": "rls"
+}
