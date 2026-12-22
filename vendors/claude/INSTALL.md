@@ -3,7 +3,7 @@
 
 Status: Vendor documentation only. Follow the steps below and try the README example.
 
-1. Zip the `joistgate` folder so that `joistgate/SKILL.md` is inside the zip (or use `dist/joistgate-skill.zip` from a release).
+1. Zip the `joistgate` folder so that `joistgate/SKILL.md` is inside the zip. Alternatively, download `joistgate-skill.zip` from a release.
 2. Claude.ai: Settings > Capabilities > Skills > Upload skill, and choose the zip.
 3. Ask for the task; Claude loads the skill when the request matches its description.
 

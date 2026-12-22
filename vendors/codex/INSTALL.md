@@ -5,6 +5,6 @@ Status: Repository file layout only. Follow the install steps below and ask the 
 
 1. Copy `joistgate` to `.agents/skills/joistgate` (project) or `~/.agents/skills/joistgate` (all projects).
 2. Windows user folder: `%USERPROFILE%\.agents\skills\joistgate`.
-3. Restart Codex, then type `$joistgate` or describe the task. `agents/openai.yaml` supplies the display name and policy.
+3. Restart Codex, then type `$joistgate` or describe the task. `joistgate/agents/openai.yaml` supplies the display name and policy.
 
 Scripts need Python 3.8+ (standard library only). Windows: `py -3 -I`; macOS/Linux: `python3 -I`.
