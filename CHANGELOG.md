@@ -1,6 +1,6 @@
 # Changelog
 
-## Week 14 fixes
+## Gate checks and path handling
 
 Gate 4 handles quoted SQL comment markers and pg_dump key constraints. Malformed JSON shapes produce usage errors. Gate 1 requires measurable thresholds to excuse vague terms and recognizes Arabic time units and written comparators with Arabic-Indic digits. Gate 4 regression coverage uses valid PostgreSQL dollar quotes and checks matching tags. Config artifact and run output paths stay under the config directory. Standalone stamp and rollback paths stay under the current directory.
 
@@ -31,8 +31,6 @@ All notable changes are listed here. Format follows Keep a Changelog; versions f
 Initial tagged version.
 
 - Add generated root manifest and documentation for the Agent Plugins 1.0.0 layout.
-
-- Historical note: JoistGate (formerly Archwright) adopted its current name before Beta. The earliest working name was archcraft.
 
 - Skill for the Agent Skills open standard, validated with `agentskills validate`.
 - One folder per AI tool in `vendors/`: Claude.ai, Claude Code, ChatGPT, Codex, Gemini, Gemini CLI, OpenCode, GitHub Copilot, skills CLI, Antigravity.
