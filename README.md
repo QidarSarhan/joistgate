@@ -17,17 +17,17 @@
 
 ![JoistGate animated overview](docs/hero-animated.svg)
 
-## Problem, gap, solution, value
+## Review the architecture before implementation
 
-![Problem, gap, solution, value: JoistGate](docs/story.svg)
+![Review the architecture before implementation: JoistGate](docs/story.svg)
 
 **The problem.** Architecture documents can contain structural mistakes. Illustrative examples include vague requirements, two owners for one aggregate and money stored as floats.
 
-**The gap.** ADR validators and SQL migration linters cover parts of design review. JoistGate combines requirements, domain, ADR/C4, data and backlog checks in one pipeline.
+**Context.** ADR validators and SQL migration linters cover parts of design review. JoistGate combines requirements, domain, ADR/C4, data and backlog checks in one pipeline.
 
-**The solution.** JoistGate runs four stage gates with 49 deterministic checks, including five warning-only checks. Passing means no blocking errors were reported.
+**How it works.** JoistGate runs four stage gates with 49 deterministic checks, including five warning-only checks. Passing means no blocking errors were reported.
 
-**The value:**
+**Results:**
 
 - **Mistakes caught early.** Reported structural errors block the gate before code generation.
 - **A record for review.** An unsigned stamp records input SHA-256 hashes, check IDs, identified skips and effective Gate 4 options. It is a review record, not proof of effective isolation or ledger integrity.
@@ -54,7 +54,7 @@ GATE_1_BRD: REJECTED (15 error(s), 0 warning(s))
 
 Later gates reject a domain model where one aggregate has two owners, a relationship with no protocol, float types on recognized amount-like columns, missing tenant-isolation declarations, missing ledger safeguards, and a backlog with a dependency cycle. Every check ID, severity and fix is in [`skills/joistgate/references/gates.md`](skills/joistgate/references/gates.md).
 
-**Status** [v0.1.4](https://github.com/QidarSarhan/joistgate/releases) is the latest tag in this checkout. See the [changelog](CHANGELOG.md).
+**Status** [v0.1.4](https://github.com/QidarSarhan/joistgate/releases). See the [changelog](CHANGELOG.md).
 
 ## Verified
 
@@ -80,7 +80,7 @@ The example passes all four gates. Expect `PASSED`, the status asserted for the 
 
 On Windows use `py -3 -I` instead of `python3 -I`.
 
-## Launch readiness
+## Package details
 
 ### Identifiers
 

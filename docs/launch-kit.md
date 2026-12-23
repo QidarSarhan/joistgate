@@ -1,20 +1,20 @@
-# Launch kit (generated)
+# Example posts
 
-Promotional drafts for `QidarSarhan/joistgate`. Every number below comes from `product.json`.
+Public repository: `QidarSarhan/joistgate`
 
-## One-line tagline
+## Short description
 
 Architecture specs checked by 49 deterministic checks
 
-## Show HN or forum title (under 80 characters)
+## Forum title
 
 Show HN: JoistGate - Architecture specs checked by 49 deterministic checks
 
-## X / short post (under 280 characters)
+## Short post
 
 JoistGate: Architecture specs checked by 49 deterministic checks Open source, Apache-2.0. github.com/QidarSarhan/joistgate
 
-## LinkedIn post (English)
+## English overview
 
 Architecture documents can contain structural mistakes. Illustrative examples include vague requirements, two owners for one aggregate and money stored as floats.
 
@@ -26,7 +26,7 @@ Facts: 49 deterministic checks; 4 stage gates; 0 runtime dependencies. Apache-2.
 
 github.com/QidarSarhan/joistgate
 
-## منشور بالعربية
+## نبذة بالعربية
 
 قد تتضمن وثائق المعمارية أخطاء بنيوية، مثل متطلبات غامضة أو كيان له مالكان أو مبالغ مالية تُخزَّن بالنوع float (أعداد بفاصلة عائمة).
 
@@ -38,14 +38,12 @@ github.com/QidarSarhan/joistgate
 
 github.com/QidarSarhan/joistgate
 
-## Talking points
+## What you can check
 
 - **Mistakes caught early**: Reported structural errors block the gate before code generation.
 - **A record for review**: An unsigned stamp records input SHA-256 hashes, check IDs, identified skips and effective Gate 4 options. It is a review record, not proof of effective isolation or ledger integrity.
 - **Nothing to install**: Standard-library Python, no network, 0 runtime dependencies.
 
-## Rules for posting
+## Examples and limits
 
-- Show real output from the scripts, never invented screenshots.
-- Say what it does not do. The limits section of the README is part of the pitch.
-- No comparison claims against other projects unless you ran the comparison and can show it.
+[English](../README.md) · [العربية](../README.ar.md) · [Skill instructions](../skills/joistgate/SKILL.md)

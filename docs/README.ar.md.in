@@ -30,7 +30,7 @@ GATE_1_BRD: REJECTED (15 error(s), 0 warning(s))
 
 البوابات التالية ترفض نموذجًا فيه تجمّع (aggregate) له مالكان، أو علاقة بلا بروتوكول، أو نوع float (عدد بفاصلة عائمة) في عمود يتعرف الفاحص على اسمه بوصفه اسمًا لمبلغ مالي، أو غياب تصريحات عزل المستأجرين، أو غياب تصريحات حماية دفتر الحسابات، أو خطة فيها حلقة اعتمادية. ترد معرّفات الفحوص ودرجات خطورتها وطرق إصلاحها في [<code dir="ltr">skills/joistgate/references/gates.md</code>](skills/joistgate/references/gates.md).
 
-**الحالة** [v0.1.4](https://github.com/QidarSarhan/joistgate/releases) وفق وسوم المستودع. راجع [سجل التغييرات](CHANGELOG.md).
+**الحالة** [v0.1.4](https://github.com/QidarSarhan/joistgate/releases). راجع [سجل التغييرات](CHANGELOG.md).
 
 ## التحقق
 
@@ -56,7 +56,7 @@ python3 -I skills/joistgate/scripts/joistgate.py run --config skills/joistgate/e
 
 على Windows استخدم `py -3 -I` بدل `python3 -I`.
 
-## جاهزية الإطلاق
+## معلومات الحزمة
 
 ### المعرّفات
 

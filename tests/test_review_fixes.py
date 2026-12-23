@@ -1,4 +1,4 @@
-"""Regression tests for defects found by an independent Antigravity review (each reproduced first)."""
+"""Regression tests for gate diagnostics, skipped checks and stamps."""
 import json
 import os
 import sys

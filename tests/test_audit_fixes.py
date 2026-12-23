@@ -127,7 +127,8 @@ class AuditFixes(SandboxCase):
         command = next(line for line in skill.splitlines() if "--brd docs/demo/" in line)
         launcher, isolated, script, *args = shlex.split(command)
         self.assertEqual((launcher, isolated), ("python3", "-I"))
-        self.assertTrue((Path(REPO) / script).samefile(Path(ROOT) / "scripts/joistgate.py"))
+        self.assertEqual(script, "/opt/skills/joistgate/scripts/joistgate.py")
+        self.assertTrue(Path(script.replace("/opt/skills/joistgate", str(ROOT))).samefile(Path(ROOT) / "scripts/joistgate.py"))
         result = run(*args, cwd=REPO)
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("GATE_1_BRD: REJECTED", result.stdout)
@@ -146,7 +147,7 @@ class AuditFixes(SandboxCase):
     def test_generated_launch_kit_and_security_policy_claims(self):
         kit = (Path(REPO) / "docs/launch-kit.md").read_text(encoding="utf-8")
         policy = (Path(REPO) / "SECURITY.md").read_text(encoding="utf-8")
-        self.assertIn("Promotional drafts for", kit)
+        self.assertIn("Public repository:", kit)
         self.assertNotIn("Use after the repository is public", kit)
         self.assertIn("scans the source for known import and call patterns", policy)
         self.assertIn("The release build writes a `SHA256SUMS` file", policy)

@@ -30,7 +30,7 @@ GATE_1_BRD: REJECTED (15 error(s), 0 warning(s))
 
 Later gates reject a domain model where one aggregate has two owners, a relationship with no protocol, float types on recognized amount-like columns, missing tenant-isolation declarations, missing ledger safeguards, and a backlog with a dependency cycle. Every check ID, severity and fix is in [`skills/joistgate/references/gates.md`](skills/joistgate/references/gates.md).
 
-**Status** [v0.1.4](https://github.com/QidarSarhan/joistgate/releases) is the latest tag in this checkout. See the [changelog](CHANGELOG.md).
+**Status** [v0.1.4](https://github.com/QidarSarhan/joistgate/releases). See the [changelog](CHANGELOG.md).
 
 ## Verified
 
@@ -56,7 +56,7 @@ The example passes all four gates. Expect `PASSED`, the status asserted for the 
 
 On Windows use `py -3 -I` instead of `python3 -I`.
 
-## Launch readiness
+## Package details
 
 ### Identifiers
 

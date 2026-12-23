@@ -10,22 +10,32 @@ metadata:
 
 # JoistGate
 
-A four-stage architecture pipeline. Each stage produces its artifacts (one or more files) in a fixed, machine-checkable format, and a gate script checks it before the next stage starts. The gates are scripts, not opinions: a gate passes only when `scripts/joistgate.py` says `PASSED`.
+A four-stage architecture pipeline. Each stage produces its artifacts (one or more files) in a fixed, machine-checkable format, and a gate script checks it before the next stage starts. The gates are scripts, not opinions: a gate passes only when the bundled `joistgate.py` says `PASSED`.
 
 ## Pipeline
 
-| Stage | Artifact | Gate arguments (run as `python3 -I scripts/joistgate.py <gate> ...`) |
+Stay in the user's project directory and give the full path of `scripts/joistgate.py`, so that relative paths point at the user's files. For example, if this file is `/opt/skills/joistgate/SKILL.md`, run all four gates for `joistgate.json` with:
+
+```sh
+python3 -I /opt/skills/joistgate/scripts/joistgate.py run --config joistgate.json
+```
+
+Use the real location of this file instead of `/opt/skills`. On Windows, replace `python3 -I` with `py -3 -I` and keep the rest.
+
+Config paths are relative to the config file. It requires `brd`, `contexts`, `adr_dir`, `c4`, and `sql`.
+
+| Stage | Artifact | Arguments after the script path |
 |---|---|---|
 | 1. Requirements | `brd.md` | `gate1 --brd brd.md` |
 | 2. Domain model | `contexts.json` | `gate2 --contexts contexts.json` |
 | 3. Decisions and diagrams | `adr/*.md`, `c4.md` | `gate3 --adr adr --c4 c4.md` |
 | 4. Data and plan | `schema.sql`, `erd.md`, `backlog.json` | `gate4 --sql schema.sql --erd erd.md --backlog backlog.json` |
 
-Run all four from one config file with `python3 -I scripts/joistgate.py run --config joistgate.json`. The config requires `brd`, `contexts`, `adr_dir`, `c4`, and `sql`. On Windows use `py -3 -I` (or `python -I`) in place of `python3 -I`. See `references/limits.md` for test coverage.
+See `references/limits.md` for test coverage.
 
 ## How to work
 
-1. Read `examples/booknook/`. It is a complete fictional project that passes every gate, so copy its structure for the real project.
+1. Read the bundled `examples/booknook/` beside this file. It is a complete fictional project that passes every gate, so copy its structure for the real project.
 2. For the current stage, write the artifact. Formats are in `references/formats.md`.
 3. Run the gate. Fix every `ERROR`; read each `WARN` and decide. Repeat until the gate prints `PASSED`.
 4. Move to the next stage. Later stages must stay consistent with earlier ones (the aggregate roots in `contexts.json` own the tables in `schema.sql`; the containers in `c4.md` match the contexts).
@@ -63,10 +73,10 @@ A pass means no blocking errors were reported by implemented checks. Five of 49 
 
 ## Example
 
-From the repository root, check the sample requirements document with Gate 1.
+With the repository sample under `docs/demo/` in your project, run Gate 1.
 
 ```sh
-python3 -I skills/joistgate/scripts/joistgate.py gate1 --brd docs/demo/brd-vague.md
+python3 -I /opt/skills/joistgate/scripts/joistgate.py gate1 --brd docs/demo/brd-vague.md
 ```
 
 Recorded output excerpt.

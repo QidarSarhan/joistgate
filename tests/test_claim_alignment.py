@@ -1,4 +1,4 @@
-"""Guard the compatibility caveats and stamp claims from the claims review.
+"""Check documented compatibility limits and stamp contents.
 
 These tests check source claims; they do not establish platform compatibility.
 """
@@ -21,8 +21,8 @@ class ClaimAlignment(unittest.TestCase):
                              if line.startswith("compatibility:"))
         self.assertIn("CI targets Python 3.8 and Windows", compatibility)
         self.assertNotIn("Python 3.8+", compatibility)
-        self.assertIn("On Windows use", body)
-        self.assertIn("`py -3 -I` (or `python -I`)", body)
+        self.assertIn("On Windows, replace `python3 -I` with `py -3 -I` and keep the rest.", body)
+        self.assertIn("python3 -I /opt/skills/joistgate/scripts/joistgate.py run --config joistgate.json", body)
         self.assertIn("for test coverage", body)
         self.assertIn("CI targets Python 3.8 and Windows",
                       " ".join(self.product["limits"]))
