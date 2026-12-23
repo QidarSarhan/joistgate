@@ -1,0 +1,24 @@
+.arcade header{height:75px}
+.arena{width:min(94%,1000px);margin:30px auto 50px}
+.top,.hud,.controls,.moves,.hud>div{display:flex;align-items:center}
+.top,.controls{justify-content:space-between;gap:16px;margin:16px auto}
+.arcade h1{font-size:clamp(2.6rem,5vw,4.2rem)}
+.hud{gap:28px;line-height:1.2}
+.hud>div{gap:9px;color:var(--muted);font-size:1rem}
+.hud b{color:var(--accent);font-size:1.8rem;font-weight:680;font-variant-numeric:tabular-nums}
+.hud #hp{color:var(--warning)}
+.screen{position:relative}
+canvas{width:100%;display:block;background:#560325;border-radius:18px;border:1px solid #cc6481;touch-action:none}
+#cue{position:absolute;inset-inline:0;top:8%;text-align:center;color:#fff9f7;font-weight:650;font-size:clamp(1.1rem,2vw,1.6rem);line-height:1.35;padding:0 12px;pointer-events:none}
+.moves{margin-inline-start:auto;gap:10px}
+.controls button{font-weight:650;font-size:1.02rem;min-height:49px;border-radius:9px;padding:0 21px;user-select:none;touch-action:none}
+.controls button:not(.primary){background:#630328;border:1px solid #e38ca6}
+.controls button:disabled{opacity:.65;cursor:default}
+.controls button:active{background:var(--accent);color:var(--bg)}
+.controls button:active kbd{color:inherit}
+kbd{font:600 1.2rem var(--mono);color:var(--accent)}
+.arena p{color:var(--muted);font-size:1rem;margin:5px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:800px){.top{align-items:flex-start;flex-direction:column}.hud{justify-content:space-between;width:100%}.controls{gap:8px}.controls button{padding:0 14px}.arena{width:92%}}
+@media(max-width:620px){.home{display:none}.arcade header{height:68px}.arena{margin-top:24px}.hud{gap:5px}.hud>div{font-size:.86rem;flex-direction:column;gap:4px}.hud b{font-size:1.4rem}.controls{flex-wrap:wrap}.controls>button,.moves button{flex:1}.moves{width:100%;gap:8px}.controls button{font-size:.95rem;padding:0 8px}.arena p{font-size:.94rem}#cue{font-size:.91rem;top:5%}canvas{border-radius:12px}}
+body.arcade{min-height:100svh;background-repeat:no-repeat}
